@@ -40,8 +40,8 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
   `/.snapshots`, timers `snapper-timeline.timer` et `snapper-cleanup.timer` activés,
   snap-pac crée un snapshot avant/après chaque transaction pacman.
 - **Pourquoi** : pouvoir revenir en arrière après une mise à jour ou une erreur de config.
-- **Fichiers dépôt** : `system/etc/snapper/configs/root` (à copier avec sudo, voir
-  « À compléter » en bas de fichier).
+- **Fichiers dépôt** : `system/etc/snapper/configs/root` (config par défaut de
+  `snapper create-config`, timeline horaire, nettoyage automatique).
 - **Hors dépôt** : `/etc/snapper/configs/root`, `/etc/conf.d/snapper`, ligne `/.snapshots`
   de `/etc/fstab`, timers systemd ci-dessus.
 - **Paquets** : `snapper`, `snap-pac`.
