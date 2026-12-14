@@ -133,6 +133,28 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
   non ajouté à packages.txt).
 - **Statut** : sans objet (fonctionne d'origine).
 
+### hypridle : verrouillage, extinction de l'écran, mise en veille (14/12/2026)
+- **Quoi** : hypridle verrouille l'écran après 15 min d'inactivité, éteint l'écran
+  après 30 min (rallumé à la reprise d'activité) et met en veille après 1 h. L'écran est
+  aussi verrouillé avant chaque mise en veille (`before_sleep_cmd`), et
+  `inhibit_sleep = 3` fait attendre la veille jusqu'à ce que le verrouillage soit effectif.
+- **Verrouillage** : écran de verrouillage Quickshell (`qs ipc call lock lock`, le même que
+  Super+Tab, protocole ext-session-lock), et non hyprlock, retiré par le dépôt amont.
+- **Lancement** : service systemd utilisateur fourni par le paquet
+  (`hypridle.service`, lié à `graphical-session.target`) : démarre et s'arrête avec la
+  session Hyprland, redémarré en cas d'erreur. Ajouté à `USER_SERVICES` dans `install.sh`.
+- **Particularités** : avec la config Lua, `hyprctl dispatch` attend du Lua :
+  `hyprctl dispatch 'hl.dsp.dpms({action = "off"})'` (l'ancienne syntaxe `dpms off`
+  échoue). Tout contact sur le pavé tactile compte comme une activité et remet les
+  compteurs à zéro.
+- **Test** : délais de 20/40/60 s (copie temporaire de la config) : verrouillage,
+  extinction, mise en veille et réveil validés le 14/12/2026.
+- **Fichiers dépôt** : `.config/hypr/hypridle.conf`, `install.sh`, `packages.txt`.
+- **Hors dépôt** : lien `~/.config/systemd/user/graphical-session.target.wants/hypridle.service`
+  (créé par `systemctl --user enable`).
+- **Paquets** : `hypridle`.
+- **Statut** : actif.
+
 ---
 
 ## Réinstallation
@@ -175,4 +197,7 @@ sudo pacman -S --needed firefox
 ```sh
 mkdir -p ~/.local/share/zsh
 ln -sfn ~/dotfiles/home/.zprofile ~/.zprofile
+
+# hypridle (normalement déjà fait par install.sh via USER_SERVICES)
+systemctl --user enable --now hypridle.service
 ```

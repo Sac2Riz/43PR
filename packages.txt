@@ -197,3 +197,4 @@ zram-generator
 snapper
 snap-pac
 firefox
+hypridle
