@@ -213,3 +213,4 @@ discord
 github-cli
 gnome-keyring            # trousseau chiffré (jeton gh)
 libsecret
+lua                      # commande « raccourcis » (lit la config Hyprland)

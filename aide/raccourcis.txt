@@ -1,0 +1,247 @@
+# ~/dotfiles/aide/raccourcis.txt — sections maintenues à la main de la commande « raccourcis ».
+# (Les raccourcis Hyprland, eux, sont lus automatiquement dans la config.)
+#
+# Format :   [Titre de section | étiquette courte, facultative]   puis une ligne par raccourci :   touches | action
+# Les lignes qui commencent par # sont ignorées. Une ligne « ! texte » est un avertissement.
+# Chaque raccourci a été vérifié le 14/12/2026 (source indiquée en commentaire).
+
+# Source : tests sur la machine (wev + relevés, voir MODIFICATIONS.md).
+[Touches spéciales du ZenBook | ZenBook]
+Fn+F2 / Fn+F3            | volume − / +
+Fn+F4 / Fn+F5            | luminosité de l'écran − / +
+Fn+F7                    | rétroéclairage du clavier : 0 → 1 → 2 → 3 → éteint (géré par le noyau)
+Verr. Maj                | majuscules ET chiffres de la rangée du haut, sans tenir Maj (comme Windows)
+
+# Source : table de raccourcis chargée par kitty 0.51 (kitty +runpy … load_config).
+[kitty (terminal)]
+Ctrl+Maj+C               | copier
+Ctrl+Maj+V               | coller
+Maj+Inser                | coller la sélection
+Ctrl+Maj+T               | nouvel onglet
+Ctrl+Maj+Q               | fermer l'onglet
+Ctrl+Maj+→ / Ctrl+Maj+←  | onglet suivant / précédent
+Ctrl+Tab / Ctrl+Maj+Tab  | onglet suivant / précédent
+Ctrl+Maj+Alt+T           | renommer l'onglet
+Ctrl+Maj+Entrée          | nouvelle fenêtre dans l'onglet (écran partagé)
+Ctrl+Maj+W               | fermer cette fenêtre
+Ctrl+Maj+] / Ctrl+Maj+[  | fenêtre suivante / précédente
+Ctrl+Maj+F7              | choisir une fenêtre visible
+Ctrl+Maj+L               | disposition suivante des fenêtres
+Ctrl+Maj+N               | nouvelle fenêtre kitty séparée
+Ctrl+Maj+↑ / Ctrl+Maj+↓  | défiler d'une ligne
+Ctrl+Maj+PgPréc / PgSuiv | défiler d'une page
+Ctrl+Maj+Début / Fin     | haut / bas de l'historique
+Ctrl+Maj+Z / Ctrl+Maj+X  | commande précédente / suivante dans l'historique
+Ctrl+Maj+H               | tout l'historique dans un afficheur (puis / pour chercher, q pour quitter)
+Ctrl+Maj+E               | ouvrir un lien affiché à l'écran (choix par lettre)
+Ctrl+Maj+=               | agrandir le texte
+Ctrl+Maj+- (touche 6)    | réduire le texte
+Ctrl+Maj+Retour arrière  | taille du texte d'origine
+Ctrl+Maj+U               | insérer un caractère Unicode
+Ctrl+Maj+F11             | plein écran
+Ctrl+Maj+F2              | modifier la configuration
+Ctrl+Maj+F1              | documentation de kitty
+
+# Source : yazi-config/preset/keymap-default.toml (dépôt officiel), section [mgr].
+[yazi (fichiers en terminal)]
+↑ ↓ (ou k j)             | fichier précédent / suivant
+← (ou h)                 | dossier parent
+→ (ou l)                 | entrer dans le dossier
+gg / G                   | haut / bas de la liste
+Entrée (ou o)            | ouvrir
+O                        | ouvrir avec… (choix de l'application)
+Espace                   | sélectionner / désélectionner
+Ctrl+A / Ctrl+R          | tout sélectionner / inverser la sélection
+y / x / p                | copier / couper / coller
+P                        | coller en écrasant
+d                        | mettre à la corbeille
+D                        | supprimer définitivement
+a                        | créer un fichier (finir par / pour un dossier)
+r                        | renommer
+f                        | filtrer les fichiers affichés
+/ puis n / N             | chercher dans la liste, résultat suivant / précédent
+s                        | chercher un fichier par son nom (fd)
+S                        | chercher dans le contenu des fichiers (ripgrep)
+z                        | aller à un fichier ou dossier (recherche floue fzf)
+Z                        | aller à un dossier fréquent (zoxide)
+g h / g c / g d          | aller dans ~ / ~/.config / ~/Downloads
+.                        | afficher / masquer les fichiers cachés
+t t                      | nouvel onglet
+1 … 9 / [ ]              | aller à l'onglet n / onglet précédent, suivant
+;                        | lancer une commande shell
+w                        | tâches en cours (copies…)
+~ ou F1                  | aide
+q                        | quitter
+
+# Source : browser.xhtml + browserSets.ftl extraits de l'omni.ja de Firefox 162 (« accel » = Ctrl).
+[Firefox]
+Ctrl+T / Ctrl+W          | nouvel onglet / fermer l'onglet
+Ctrl+Maj+T               | rouvrir l'onglet fermé
+Alt+1 … Alt+8 / Alt+9    | aller à l'onglet 1 … 8 / au dernier onglet
+Ctrl+Maj+A               | rechercher parmi les onglets ouverts
+Ctrl+N / Ctrl+Maj+P      | nouvelle fenêtre / fenêtre de navigation privée
+Ctrl+L ou Alt+D          | barre d'adresse
+Ctrl+K                   | barre de recherche
+Ctrl+F                   | chercher dans la page
+Ctrl+G / Ctrl+Maj+G      | occurrence suivante / précédente
+Ctrl+R ou F5             | recharger
+Ctrl+Maj+R ou Ctrl+F5    | recharger sans le cache
+Alt+← / Alt+→            | page précédente / suivante
+Échap                    | arrêter le chargement
+Ctrl+= / Ctrl+- / Ctrl+0 | zoom + / − / taille normale
+F11                      | plein écran
+Ctrl+D                   | ajouter la page aux marque-pages
+Ctrl+B / Ctrl+Maj+B      | panneau des marque-pages / barre des marque-pages
+Ctrl+Maj+O               | bibliothèque des marque-pages
+Ctrl+H / Ctrl+Maj+H      | historique (panneau / bibliothèque)
+Ctrl+Maj+Y               | téléchargements
+Ctrl+Alt+R               | mode lecture (si la page le permet)
+Ctrl+M                   | couper / rétablir le son de l'onglet
+Ctrl+S / Ctrl+P          | enregistrer la page / imprimer
+Ctrl+U                   | code source de la page
+Ctrl+Maj+I ou F12        | outils de développement
+Ctrl+Maj+Suppr           | effacer l'historique récent
+Maj+Échap                | gestionnaire de processus (onglets gourmands)
+! Avec l'AZERTY, les chiffres et la ponctuation peuvent demander Maj ; les lettres sont sûres.
+
+# Source : « Keyboard shortcuts for Linux » (PDF officiel code.visualstudio.com).
+[VS Code]
+Ctrl+Maj+P ou F1         | palette de commandes (tout est dedans)
+Ctrl+P                   | ouvrir un fichier du projet
+Ctrl+,                   | paramètres
+Ctrl+K Ctrl+S            | liste des raccourcis (affiche aussi leur version AZERTY)
+Ctrl+B                   | afficher / masquer la barre latérale
+Ctrl+Maj+E / F / G / X   | explorateur / recherche / Git / extensions
+Ctrl+Maj+C               | ouvrir un terminal externe
+Ctrl+Maj+`               | nouveau terminal intégré
+Ctrl+S / Ctrl+Maj+S      | enregistrer / enregistrer sous
+Ctrl+W                   | fermer l'éditeur
+Ctrl+Maj+T               | rouvrir l'éditeur fermé
+Ctrl+\                   | diviser l'éditeur
+Ctrl+G                   | aller à la ligne…
+Ctrl+Maj+O               | aller à un symbole du fichier
+F12 / Maj+F12            | aller à la définition / voir les références
+F2                       | renommer le symbole
+Ctrl+Maj+I               | formater le document
+Ctrl+F / Ctrl+H          | chercher / remplacer
+Ctrl+Maj+F / Ctrl+Maj+H  | chercher / remplacer dans tous les fichiers
+Ctrl+D                   | sélectionner l'occurrence suivante (multicurseur)
+Maj+Alt+↑ / Maj+Alt+↓    | ajouter un curseur au-dessus / au-dessous
+Ctrl+Maj+L               | sélectionner toutes les occurrences
+Alt+↑ / Alt+↓            | déplacer la ligne
+Ctrl+Maj+K               | supprimer la ligne
+Ctrl+/                   | commenter / décommenter la ligne
+Alt+Z                    | retour à la ligne automatique
+Ctrl+Espace              | suggestions
+Ctrl+.                   | correction rapide
+Ctrl+K Z                 | mode zen (Échap Échap pour sortir)
+Ctrl+= / Ctrl+-          | zoom + / −
+! Les raccourcis avec ponctuation (` / \ ,) sont donnés pour un clavier US : Ctrl+K Ctrl+S montre l'équivalent AZERTY.
+
+# Source : README de wiremix 0.11 (/usr/share/doc/wiremix/README.md).
+[wiremix (son)]
+Tab / Maj+Tab            | onglet suivant / précédent
+↑ ↓ (ou k j)             | choisir une ligne
+→ / ← (ou l / h)         | volume + / −
+1 … 9 / 0 / `            | volume 10 … 90 % / 100 % / 0 %
+m                        | couper / rétablir le son
+d                        | définir comme sortie ou entrée par défaut
+Entrée (ou c)            | ouvrir la liste de choix / valider
+Échap                    | fermer la liste
+?                        | aide
+q                        | quitter
+
+# Source : README de wlctl (github.com/aashish-thapa/wlctl).
+[wlctl (Wi-Fi)]
+! ATTENTION : d SUPPRIME le réseau enregistré sélectionné (mot de passe compris).
+Tab / Maj+Tab            | panneau suivant / précédent
+↑ ↓ (ou k j)             | se déplacer
+s                        | rechercher les réseaux
+Espace ou Entrée         | se connecter / se déconnecter
+t                        | connexion automatique oui / non (réseau enregistré)
+d                        | OUBLIER le réseau enregistré (suppression)
+p                        | partager le réseau (QR code)
+h                        | se connecter à un réseau caché
+/                        | filtrer les réseaux par nom
+a                        | tout afficher
+Maj+S                    | test de débit (nécessite speedtest-cli)
+o / i                    | allumer-éteindre le Wi-Fi / infos de la carte
+?                        | diagnostic (panneau de la carte)
+Échap                    | fermer la fenêtre de dialogue
+q ou Ctrl+C              | quitter
+
+# Source : config d'exemple du README de bluetui 0.8 (/usr/share/doc/bluetui/Readme.md).
+[bluetui (Bluetooth)]
+s                        | rechercher des appareils
+p                        | appairage oui / non (adaptateur)
+o                        | allumer / éteindre le Bluetooth
+d                        | rendre l'ordinateur visible oui / non
+u                        | désappairer l'appareil
+t                        | faire confiance à l'appareil oui / non
+f                        | appareil favori oui / non
+e                        | renommer l'appareil
+! Touches de connexion et pour quitter : non documentées, voir le bas de l'écran de bluetui.
+
+[Discord]
+! Non vérifié : le site d'aide de Discord refuse les accès automatiques. Liste officielle dans
+! Discord → Paramètres utilisateur → Raccourcis clavier (à recopier ici à la main).
+
+# Source : code.claude.com/docs/en/interactive-mode et /en/commands.
+[Claude Code | Claude]
+Échap                    | interrompre Claude / fermer une fenêtre de dialogue
+Échap Échap              | effacer la saisie, ou (saisie vide) revenir en arrière dans la conversation
+Maj+Tab                  | changer de mode d'autorisation (normal, éditions acceptées, plan, auto…)
+Ctrl+O                   | voir le détail des actions (transcription)
+Ctrl+T                   | afficher / masquer la liste des tâches
+Ctrl+B                   | passer une commande longue en arrière-plan
+Ctrl+R                   | rechercher dans l'historique des messages
+Ctrl+G                   | écrire le message dans l'éditeur de texte
+Ctrl+J ou \ puis Entrée  | nouvelle ligne dans le message
+Ctrl+V                   | coller une image
+Ctrl+S                   | mettre le message de côté (à nouveau pour le récupérer)
+Ctrl+L                   | redessiner l'écran
+Ctrl+C                   | interrompre ; deux fois sur une saisie vide = quitter
+Alt+P / Alt+T / Alt+O    | changer de modèle / réflexion étendue / mode rapide
+! commande               | lancer une commande shell, sa sortie est ajoutée à la conversation
+@fichier                 | mentionner un fichier
+? (saisie vide)          | aide des raccourcis
+/btw question            | question à part, sans l'ajouter à la conversation
+/clear                   | nouvelle conversation vide
+/compact                 | résumer la conversation pour libérer de la place
+/resume                  | reprendre une conversation précédente
+/rewind                  | revenir à un point précédent (conversation et/ou code)
+/model                   | changer de modèle
+/context                 | voir l'occupation du contexte
+/usage                   | coûts et limites d'utilisation
+/memory                  | modifier CLAUDE.md et la mémoire
+/permissions             | règles d'autorisation des outils
+/config                  | paramètres
+/help / /exit            | aide / quitter
+claude --continue        | (dans le terminal) reprendre la dernière conversation
+
+# Source : snapper --help (snapper 0.13).
+[Commandes : instantanés snapper | snapper]
+sudo snapper list                          | lister les instantanés (pre/post = avant/après chaque pacman)
+sudo snapper create -d "avant essai"       | créer un instantané manuel
+sudo snapper status 41..42                 | fichiers modifiés entre deux instantanés
+sudo snapper undochange 41..42             | annuler ces modifications (ex. une mise à jour ratée : pre..post)
+sudo snapper delete 41                     | supprimer un instantané
+
+# Source : gh --help (github-cli 2.107).
+[Commandes : GitHub (gh) | gh]
+gh auth status                             | état de la connexion (jeton dans le trousseau)
+gh repo view --web                         | ouvrir le dépôt dans Firefox
+gh browse                                  | ouvrir le dépôt du dossier courant dans Firefox
+
+[Commandes : dépôt ~/dotfiles | dotfiles]
+cd ~/dotfiles && git status                | voir ce qui a changé
+git add fichier && git commit -m "…"       | enregistrer une modification
+git push                                   | envoyer sur GitHub (Sac2Riz/43PR)
+hyprctl reload && hyprctl configerrors     | recharger Hyprland et vérifier les erreurs
+
+# Source : nmcli device wifi help.
+[Commandes : Wi-Fi (nmcli) | nmcli]
+nmcli device wifi list                     | réseaux Wi-Fi visibles
+nmcli --ask device wifi connect NOM        | se connecter (demande le mot de passe)
+nmcli connection show                      | profils enregistrés
+nmcli connection up id NOM                 | réactiver un profil enregistré

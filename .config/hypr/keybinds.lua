@@ -201,6 +201,7 @@ end
 
 bind(mainMod .. " + " .. layout_key, hl.dsp.exec_cmd("hyprctl switchxkblayout current next"))
 
+-- aide: fenêtre flottante (bascule ; centrée, 70 % de l'écran)
 bind(mainMod .. " + " .. float_key, function()
     hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
     local w = hl.get_active_window()
@@ -243,10 +244,10 @@ local function zoomfunction(value)
         hl.config({ cursor = { zoom_factor = zoomvalue + value } })
     end
 end
-bind(mainMod .. " + mouse_down", function() zoomfunction(-0.5) end, { repeating = true })
-bind(mainMod .. " + mouse_up", function() zoomfunction(0.5) end, { repeating = true })
-bind(mainMod .. " + code:82", function() zoomfunction(-0.3) end, { repeating = true })
-bind(mainMod .. " + code:86", function() zoomfunction(0.3) end, { repeating = true })
+bind(mainMod .. " + mouse_down", function() zoomfunction(-0.5) end, { repeating = true }) -- aide: loupe : dézoomer
+bind(mainMod .. " + mouse_up", function() zoomfunction(0.5) end, { repeating = true }) -- aide: loupe : zoomer
+bind(mainMod .. " + code:82", function() zoomfunction(-0.3) end, { repeating = true }) -- aide: loupe : dézoomer
+bind(mainMod .. " + code:86", function() zoomfunction(0.3) end, { repeating = true }) -- aide: loupe : zoomer
 
 bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl set 5%+"), { locked = true, repeating = true })
 bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%-"), { locked = true, repeating = true })
@@ -290,3 +291,7 @@ qs ipc call mic state "$m"
 ']==]
 bind(mainMod .. " + " .. mic_key, hl.dsp.exec_cmd(mic_toggle_cmd))
 bind("XF86AudioMicMute", hl.dsp.exec_cmd(mic_toggle_cmd), { locked = true })
+
+-- Aide-mémoire (ajout Kévin) : fenêtre kitty flottante, voir rules.lua
+bind(mainMod .. " + F1", hl.dsp.exec_cmd("kitty --class aide-memoire -o remember_window_size=no -e " .. home .. "/.local/bin/raccourcis")) -- aide: aide-mémoire des raccourcis (recherche)
+bind(mainMod .. " + F2", hl.dsp.exec_cmd("kitty --class aide-memoire -o remember_window_size=no -e " .. home .. "/.local/bin/outils")) -- aide: logiciels installés et leur rôle (recherche)

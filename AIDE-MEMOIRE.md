@@ -3,6 +3,15 @@
 ZenBook Flip 13, Arch Linux + Hyprland + Quickshell, clavier AZERTY.
 « Super » = touche Windows. Raccourcis relevés avec `hyprctl binds` le 14/12/2026.
 
+**Version interactive, toujours à jour** (recherche en direct, Échap pour quitter) :
+
+| Commande | Raccourci | Contenu |
+|---|---|---|
+| `raccourcis` | Super+F1 | tous les raccourcis : Hyprland (lus dans la config), ZenBook, kitty, yazi, Firefox, VS Code, wiremix, wlctl, bluetui, Claude Code, commandes utiles |
+| `outils` | Super+F2 | logiciels installés, leur rôle, leur commande et leur origine ; signale les paquets non suivis |
+
+Sections ajoutées à la main : `~/dotfiles/aide/raccourcis.txt` ; descriptions des logiciels : `~/dotfiles/aide/outils.txt`.
+
 ## Raccourcis clavier
 
 ### Applications et Quickshell
@@ -23,6 +32,8 @@ ZenBook Flip 13, Arch Linux + Hyprland + Quickshell, clavier AZERTY.
 | Super+Maj+C | pipette à couleurs |
 | Super+X | changer de disposition clavier |
 | Super+M | couper / rétablir le micro |
+| Super+F1 | aide-mémoire des raccourcis (`raccourcis`) |
+| Super+F2 | logiciels installés et leur rôle (`outils`) |
 
 ### Fenêtres
 | Raccourci | Action |
@@ -80,7 +91,7 @@ Tous disponibles aussi depuis le lanceur (Super+D).
 
 | Commande | Rôle | À retenir |
 |---|---|---|
-| `yazi` | gestionnaire de fichiers | flèches pour naviguer, Entrée ouvrir, Espace sélectionner, `y`/`x`/`p` copier/couper/coller, `d` corbeille, `a` créer (`nom/` = dossier), `r` renommer, `s`/`S` chercher nom/contenu, `z` dossiers fréquents, `.` fichiers cachés, `q` quitter, `~` aide |
+| `yazi` | gestionnaire de fichiers | flèches pour naviguer, Entrée ouvrir, Espace sélectionner, `y`/`x`/`p` copier/couper/coller, `d` corbeille, `a` créer (`nom/` = dossier), `r` renommer, `s`/`S` chercher nom/contenu, `z` recherche floue (fzf), `Z` dossiers fréquents (zoxide), `.` fichiers cachés, `q` quitter, `~` aide |
 | `wlctl` | Wi-Fi (NetworkManager) | `?` pour l'aide ; `wlctl doctor` diagnostique un Wi-Fi qui ne marche pas |
 | `bluetui` | Bluetooth | `?` pour l'aide |
 | `wiremix` | volume et sorties audio (PipeWire) | `?` pour l'aide |

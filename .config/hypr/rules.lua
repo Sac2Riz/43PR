@@ -88,3 +88,12 @@ hl.layer_rule({
     blur = true,
     ignore_alpha = 0.95,
 })
+
+-- Aide-mémoire (Super+F1 / Super+F2, ajout Kévin) : kitty flottant et centré
+hl.window_rule({
+    name = "aide-memoire",
+    match = { class = "^(aide-memoire)$" },
+    float = true,
+    center = true,
+    size = "1100 650",
+})

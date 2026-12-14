@@ -9,3 +9,6 @@
 
 # Ajout Kévin : identifiants GitHub (gh), ne jamais suivre
 .config/gh/
+
+# Ajout Kévin : cache Python des commandes raccourcis / outils
+__pycache__/

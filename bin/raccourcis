@@ -1,0 +1,225 @@
+#!/usr/bin/env python3
+"""raccourcis — aide-mémoire des raccourcis, avec recherche en direct (fzf).
+
+  raccourcis            ouvre la liste dans fzf (tapez « volume », « yazi »…, Échap pour quitter)
+  raccourcis --texte    affiche la liste sans fzf
+
+Sources :
+  1. Hyprland : lu AUTOMATIQUEMENT en exécutant la vraie config (aide/extraire-raccourcis.lua).
+     Description : commentaire « -- aide: … » sur la ligne du bind (ou juste au-dessus),
+     sinon devinée d'après l'action. {n} est remplacé par le numéro d'espace de travail.
+  2. Le reste : ~/dotfiles/aide/raccourcis.txt (maintenu à la main).
+"""
+import os
+import re
+import subprocess
+import sys
+
+AIDE = os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(__file__))), "aide")
+sys.path.insert(0, AIDE)
+from aide_commun import afficher, alerte, discret, tableau, titre, touche  # noqa: E402
+
+# ---------------------------------------------------------------- touches lisibles (AZERTY)
+RANGEE = ["&", "é", '"', "'", "(", "-", "è", "_", "ç", "à"]          # code:10 … code:19
+NOMS = {
+    "SUPER": "Super", "SHIFT": "Maj", "CTRL": "Ctrl", "CONTROL": "Ctrl", "ALT": "Alt",
+    "twosuperior": "²", "colon": ":", "period": ".", "comma": ",", "semicolon": ";",
+    "GRAVE": "`", "Space": "Espace", "Delete": "Suppr", "Return": "Entrée", "Tab": "Tab",
+    "Escape": "Échap", "BackSpace": "Retour arrière", "Print": "Impr",
+    "code:49": "²", "code:82": "− (pavé num.)", "code:86": "+ (pavé num.)",
+    "mouse:272": "clic gauche (glisser)", "mouse:273": "clic droit (glisser)",
+    "mouse_down": "molette ↓", "mouse_up": "molette ↑",
+    "XF86AudioRaiseVolume": "Volume + (Fn+F3)", "XF86AudioLowerVolume": "Volume − (Fn+F2)",
+    "XF86MonBrightnessUp": "Luminosité + (Fn+F5)", "XF86MonBrightnessDown": "Luminosité − (Fn+F4)",
+    "XF86AudioMute": "touche Muet", "XF86AudioMicMute": "touche Micro coupé",
+    "XF86AudioPlay": "touche Lecture", "XF86AudioNext": "touche Suivant",
+    "XF86AudioPrev": "touche Précédent",
+}
+for i, s in enumerate(RANGEE):
+    NOMS[f"code:{10 + i}"] = s
+
+
+def lisible(cle):
+    parts = [p.strip() for p in cle.split("+") if p.strip()]
+    return "+".join(NOMS.get(p, NOMS.get(p.upper(), p)) for p in parts)
+
+
+# ---------------------------------------------------------------- descriptions devinées
+DEVINE_CMD = [  # (motif dans la commande, description)
+    (r"ipc call launcher apps", "lanceur d'applications"),
+    (r"ipc call launcher clipboard", "historique du presse-papiers"),
+    (r"ipc call launcher opacity", "opacité des fenêtres"),
+    (r"ipc call sidepanel", "panneau latéral"),
+    (r"ipc call lock lock", "verrouiller l'écran"),
+    (r"ipc call powermenu", "menu d'alimentation (veille, redémarrer, éteindre…)"),
+    (r"ipc call settings", "réglages Quickshell"),
+    (r"ipc call colorpicker", "pipette à couleurs"),
+    (r"ipc call todo", "notes et rappels"),
+    (r"ipc call bar", "afficher / masquer la barre"),
+    (r"modules/wallpapers", "choisir un fond d'écran"),
+    (r"theme\.py toggle", "thème clair / sombre"),
+    (r"default-browser", "navigateur par défaut (Firefox)"),
+    (r"switchxkblayout", "disposition clavier suivante"),
+    (r"screenshot-area", "capture d'une zone de l'écran"),
+    (r"ocr-area", "OCR : copier le texte d'une zone de l'écran"),
+    (r"\bgrim\b", "capture de tout l'écran (Images/Screenshots + presse-papiers)"),
+    (r"gpu-screen-recorder", "démarrer / arrêter l'enregistrement vidéo de l'écran"),
+    (r"set-mute @DEFAULT_AUDIO_SOURCE@", "couper / rétablir le micro"),
+    (r"set-mute @DEFAULT_AUDIO_SINK@", "couper / rétablir le son"),
+    (r"set-volume @DEFAULT_AUDIO_SINK@ \S*\+", "volume +"),
+    (r"set-volume @DEFAULT_AUDIO_SINK@ \S*-", "volume −"),
+    (r"brightnessctl set \S*\+", "luminosité de l'écran +"),
+    (r"brightnessctl set \S*-", "luminosité de l'écran −"),
+    (r"playerctl play-pause", "lecture / pause"),
+    (r"playerctl next", "piste suivante"),
+    (r"playerctl previous", "piste précédente"),
+]
+PROGRAMMES = {"kitty": "terminal (kitty)", "thunar": "gestionnaire de fichiers (Thunar)",
+              "firefox": "Firefox"}
+DIRECTIONS = {"left": "à gauche", "right": "à droite", "up": "en haut", "down": "en bas"}
+
+
+def arguments(texte):
+    return dict(p.split("=", 1) for p in texte.split(",") if "=" in p)
+
+
+def deviner(kind, arg, opts):
+    a = arguments(arg)
+    if kind == "exec_cmd":
+        for motif, desc in DEVINE_CMD:
+            if re.search(motif, arg):
+                return desc
+        prog = arg.split()[0] if arg.split() else ""
+        return PROGRAMMES.get(os.path.basename(prog), f"lancer : {arg[:50]}")
+    if kind == "window.close":
+        return "fermer la fenêtre"
+    if kind == "window.fullscreen":
+        return "plein écran"
+    if kind == "window.drag":
+        return "déplacer la fenêtre à la souris"
+    if kind == "window.resize":
+        if "mouse=true" in opts:
+            return "redimensionner la fenêtre à la souris"
+        x, y = int(a.get("x", 0)), int(a.get("y", 0))
+        return "redimensionner : " + ("plus large" if x > 0 else "moins large" if x < 0
+                                      else "plus haute" if y > 0 else "moins haute")
+    if kind == "focus" and "workspace" in a:
+        return "aller à l'espace de travail {n}"
+    if kind == "focus" and "direction" in a:
+        return f"activer la fenêtre {DIRECTIONS.get(a['direction'], a['direction'])}"
+    if kind == "window.move" and "workspace" in a:
+        return "envoyer la fenêtre vers l'espace de travail {n}"
+    if kind == "window.move" and "direction" in a:
+        return f"déplacer la fenêtre {DIRECTIONS.get(a['direction'], a['direction'])}"
+    if kind == "exit":
+        return "quitter Hyprland (retour au terminal de connexion)"
+    return None
+
+
+def commentaire(fichier, ligne, cache={}):
+    """« -- aide: texte » sur la ligne du bind, ou sur la ligne juste au-dessus."""
+    if fichier not in cache:
+        try:
+            with open(fichier, encoding="utf-8") as f:
+                cache[fichier] = f.read().splitlines()
+        except OSError:
+            cache[fichier] = []
+    lignes = cache[fichier]
+    for n in (ligne, ligne - 1):
+        if 1 <= n <= len(lignes):
+            m = re.search(r"--\s*aide:\s*(.+?)\s*$", lignes[n - 1])
+            if m and (n == ligne or lignes[n - 1].lstrip().startswith("--")):
+                return m.group(1)
+    return None
+
+
+def categorie(kind, arg, desc):
+    if kind in ("focus", "window.move") and "workspace" in arg:
+        return "Hyprland · espaces de travail (rangée du haut, sans Maj)"
+    if kind.startswith("window.") or kind == "focus" or "fenêtre" in desc:
+        return "Hyprland · fenêtres"
+    if any(m in desc for m in ("verrouiller", "alimentation", "quitter Hyprland")):
+        return "Hyprland · session"
+    if any(m in desc for m in ("capture", "OCR", "enregistrement")):
+        return "Hyprland · captures"
+    if any(m in desc for m in ("volume", "luminosité", "son", "micro", "piste", "lecture", "loupe")):
+        return "Hyprland · son, écran, multimédia"
+    return "Hyprland · applications et Quickshell"
+
+
+ORDRE_HYPR = ["Hyprland · applications et Quickshell", "Hyprland · fenêtres",
+              "Hyprland · espaces de travail (rangée du haut, sans Maj)", "Hyprland · session",
+              "Hyprland · captures", "Hyprland · son, écran, multimédia"]
+
+
+def hyprland():
+    extracteur = os.path.join(AIDE, "extraire-raccourcis.lua")
+    try:
+        sortie = subprocess.run(["lua", extracteur], capture_output=True, text=True, timeout=10)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return {"Hyprland": [("—", f"lecture impossible : {e}")]}, []
+    sections, inconnus = {}, []
+    for l in sortie.stdout.splitlines():
+        champs = (l.split("\t") + [""] * 6)[:6]
+        fichier, ligne, cle, kind, arg, opts = champs
+        desc = commentaire(fichier, int(ligne or 0)) or deviner(kind, arg, opts)
+        if desc is None:
+            desc = "(à décrire : ajouter « -- aide: … » dans " + os.path.basename(fichier) + f", ligne {ligne})"
+            inconnus.append(f"{os.path.basename(fichier)}:{ligne}")
+        ws = arguments(arg).get("workspace", "")
+        desc = desc.replace("{n}", ws)
+        sections.setdefault(categorie(kind, arg, desc), []).append((lisible(cle), desc))
+    if sortie.returncode != 0:
+        sections.setdefault("Hyprland", []).append(("—", "erreur : " + sortie.stderr.strip()[:80]))
+    ordonne = {k: sections[k] for k in ORDRE_HYPR if k in sections}
+    ordonne.update({k: v for k, v in sections.items() if k not in ordonne})
+    return ordonne, inconnus
+
+
+ETIQUETTES = {}
+
+
+def fichier_manuel():
+    chemin = os.path.join(AIDE, "raccourcis.txt")
+    sections, courante = {}, None
+    with open(chemin, encoding="utf-8") as f:
+        for brute in f:
+            l = brute.rstrip("\n")
+            if not l.strip() or l.lstrip().startswith("#"):
+                continue
+            m = re.match(r"^\[(.+)\]\s*$", l)
+            if m:
+                nom, _, etiq = m.group(1).partition("|")
+                courante = nom.strip()
+                ETIQUETTES[courante] = etiq.strip() or courante.split(" (")[0]
+                sections.setdefault(courante, [])
+            elif courante and l.startswith("!"):
+                sections[courante].append(("!", l[1:].strip()))
+            elif courante and "|" in l:
+                k, d = l.split("|", 1)
+                sections[courante].append((k.strip(), d.strip()))
+    return sections
+
+
+def main():
+    hypr, inconnus = hyprland()
+    toutes = {**hypr, **fichier_manuel()}
+    for nom in hypr:
+        ETIQUETTES[nom] = "Hyprland"
+    # Un seul tableau pour toute la liste : colonnes alignées d'une section à l'autre.
+    normaux = [(ETIQUETTES.get(nom, nom), k, d) for nom, items in toutes.items()
+               for k, d in items if k != "!"]
+    rendu = iter(tableau(normaux, [(12, discret), (34, touche), (0, str)]))
+    lignes = []
+    for nom, items in toutes.items():
+        lignes += ["", titre(f"━━ {nom} ━━")]
+        for k, d in items:
+            lignes.append(alerte("  ⚠ " + d) if k == "!" else next(rendu))
+    if inconnus:
+        lignes.append(alerte("⚠ Raccourcis sans description : " + ", ".join(inconnus)))
+    entete = "Super+F1 · tapez pour filtrer (ex. volume, yazi, onglet) · Échap pour quitter"
+    afficher(lignes[1:], entete)
+
+
+if __name__ == "__main__":
+    main()

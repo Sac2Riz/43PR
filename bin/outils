@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""outils — logiciels installés et leur rôle, avec recherche en direct (fzf).
+
+  outils            ouvre la liste dans fzf (tapez « wifi », « yazi »…, Échap pour quitter)
+  outils --texte    affiche la liste sans fzf
+
+La liste est calculée à chaque lancement :
+  - paquets installés explicitement : pacman -Qqe ; AUR : pacman -Qqm ;
+  - descriptions françaises : ~/dotfiles/aide/outils.txt (sinon description pacman « à traduire ») ;
+  - origine : packages.txt (partie 43PR ou section « Ajouts Kévin ») et MODIFICATIONS.md ;
+    un paquet présent nulle part est signalé « non suivi, ne sera pas réinstallé ».
+"""
+import os
+import re
+import subprocess
+import sys
+
+DEPOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+AIDE = os.path.join(DEPOT, "aide")
+sys.path.insert(0, AIDE)
+from aide_commun import afficher, alerte, discret, jaune, tableau, titre, touche  # noqa: E402
+
+CATEGORIES = [  # (code, titre) dans l'ordre d'affichage ; les bibliothèques à la fin
+    ("bureau", "Bureau Hyprland"),
+    ("terminal", "Terminal et fichiers"),
+    ("reseau", "Réseau et Bluetooth"),
+    ("son", "Son et multimédia"),
+    ("dev", "Développement"),
+    ("internet", "Internet et communication"),
+    ("systeme", "Système"),
+    ("autre", "À classer (ajouter dans aide/outils.txt)"),
+    ("biblio", "Bibliothèques et dépendances (moins utiles au quotidien)"),
+]
+
+
+def pacman(*args):
+    r = subprocess.run(["pacman", *args], capture_output=True, text=True,
+                       env={**os.environ, "LC_ALL": "C"})
+    return r.stdout
+
+
+def descriptions_pacman(paquets):
+    desc, nom = {}, None
+    for l in pacman("-Qi", *paquets).splitlines():
+        if l.startswith("Name"):
+            nom = l.split(":", 1)[1].strip()
+        elif l.startswith("Description") and nom:
+            desc[nom] = l.split(":", 1)[1].strip()
+    return desc
+
+
+def lire_descriptions():
+    d = {}
+    with open(os.path.join(AIDE, "outils.txt"), encoding="utf-8") as f:
+        for l in f:
+            if not l.strip() or l.lstrip().startswith("#"):
+                continue
+            champs = [x.strip() for x in l.rstrip("\n").split("|")] + ["", "", ""]
+            d[champs[0]] = {"cat": champs[1] or "autre", "desc": champs[2], "cmd": champs[3]}
+    return d
+
+
+def lire_packages_txt():
+    """Renvoie (paquets de la partie 43PR, paquets de la section « Ajouts Kévin »)."""
+    amont, perso, dans_perso = set(), set(), False
+    with open(os.path.join(DEPOT, "packages.txt"), encoding="utf-8") as f:
+        for l in f:
+            if re.match(r"^#.*Ajouts Kévin", l):
+                dans_perso = True
+            nom = re.sub(r"#.*$", "", l).strip()
+            if nom:
+                (perso if dans_perso else amont).add(nom)
+    return amont, perso
+
+
+def cites_dans_journal():
+    """Paquets nommés dans MODIFICATIONS.md : sur les lignes « **Paquets** : `…` » des entrées,
+    et après -S dans les commandes pacman / yay de la section Réinstallation."""
+    noms = set()
+    try:
+        with open(os.path.join(DEPOT, "MODIFICATIONS.md"), encoding="utf-8") as f:
+            lignes = f.read().splitlines()
+    except OSError:
+        return noms
+    suite = False
+    for l in lignes:
+        if re.match(r"^- \*\*Paquets\*\*", l):
+            suite = True
+        elif l.startswith("- **") or not l.startswith("  "):
+            suite = False if not re.match(r"^- \*\*Paquets\*\*", l) else suite
+        if suite:
+            for bloc in re.findall(r"`([^`]+)`", l):
+                noms.update(bloc.split())
+        m = re.search(r"\b(?:pacman|yay)\s+-S\S*\s+(.*)$", l)
+        if m:
+            noms.update(t for t in m.group(1).split() if not t.startswith("-"))
+    return noms
+
+
+def main():
+    installes = pacman("-Qqe").split()
+    aur = set(pacman("-Qqm").split())
+    anglais = descriptions_pacman(installes)
+    fr = lire_descriptions()
+    amont, perso = lire_packages_txt()
+    journal = cites_dans_journal()
+
+    lignes_par_cat = {code: [] for code, _ in CATEGORIES}
+    non_suivis = []
+    for p in sorted(installes):
+        info = fr.get(p)
+        if info and info["desc"]:
+            desc, cat, cmd = info["desc"], info["cat"], info["cmd"]
+        else:
+            desc = "à traduire : " + anglais.get(p, "(pas de description)")
+            cat, cmd = (info or {}).get("cat", "autre"), (info or {}).get("cmd", "")
+        if cat not in lignes_par_cat:
+            cat = "autre"
+        if p in perso:
+            origine = "ajout Kévin"
+        elif p in amont:
+            origine = "43PR"
+        elif p in journal:
+            origine = "ajout Kévin (journal)"
+        else:
+            origine = "⚠ NON SUIVI"
+            non_suivis.append(p)
+        if p in aur:
+            origine += " · AUR"
+        lignes_par_cat[cat].append((p, origine, cmd, desc))
+
+    lignes = []
+    if non_suivis:
+        lignes += [alerte(f"⚠ {len(non_suivis)} paquets installés ne sont ni dans packages.txt ni dans "
+                          "MODIFICATIONS.md : non suivis, ne seront pas réinstallés."),
+                   alerte("  " + " ".join(non_suivis)), ""]
+    tous = [l for code, _ in CATEGORIES for l in lignes_par_cat[code]]
+    rendu = iter(tableau(
+        tous,
+        [(28, touche), (24, jaune), (22, discret), (0, str)],
+    ))
+    for code, nom in CATEGORIES:
+        if not lignes_par_cat[code]:
+            continue
+        lignes.append(titre(f"━━ {nom} ━━"))
+        for p, origine, cmd, desc in lignes_par_cat[code]:
+            ligne = next(rendu)
+            if "NON SUIVI" in origine:
+                ligne = ligne.replace("⚠ NON SUIVI", alerte("⚠ NON SUIVI"), 1)
+            if code == "biblio":
+                ligne = discret(re.sub(r"\033\[[0-9;]*m", "", ligne))
+            lignes.append(ligne)
+        lignes.append("")
+    lignes.append(discret(f"{len(installes)} paquets installés explicitement · "
+                          "colonnes : paquet, origine, commande, rôle"))
+    entete = "Super+F2 · tapez pour filtrer (ex. wifi, son, AUR, non suivi) · Échap pour quitter"
+    afficher(lignes, entete)
+
+
+if __name__ == "__main__":
+    main()

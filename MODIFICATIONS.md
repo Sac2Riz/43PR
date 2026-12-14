@@ -273,6 +273,39 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 - **Fichiers dépôt** : `AIDE-MEMOIRE.md` (à mettre à jour quand un raccourci change).
 - **Statut** : actif.
 
+### Commandes `raccourcis` et `outils` (Super+F1 / Super+F2) (14/12/2026)
+- **Quoi** : deux commandes avec recherche en direct (fzf, correspondance exacte), ouvertes
+  aussi par Super+F1 / Super+F2 dans une fenêtre kitty flottante centrée (1100×650).
+  - `raccourcis` : les raccourcis Hyprland sont lus **automatiquement** : 
+    `aide/extraire-raccourcis.lua` exécute la vraie config (hyprland.lua → keybinds.lua,
+    états Quickshell) avec un faux objet `hl` qui note chaque `bind`. Touches affichées en
+    AZERTY (code:10 → &, twosuperior → ², XF86… → Fn+F…). Description : commentaire
+    `-- aide: …` sur la ligne du bind (ajouté pour Super+Espace et la loupe), sinon devinée
+    d'après l'action. Le reste (ZenBook, kitty, yazi, Firefox, VS Code, wiremix, wlctl,
+    bluetui, Discord, Claude Code, commandes snapper / gh / git / nmcli) est dans
+    `aide/raccourcis.txt`, maintenu à la main ; chaque raccourci y a été vérifié dans la
+    config réelle (table de kitty, omni.ja de Firefox) ou la doc officielle (PDF VS Code,
+    docs Claude Code, README yazi / wlctl / wiremix / bluetui). Discord : non vérifiable
+    (site d'aide inaccessible aux outils), section à compléter à la main.
+  - `outils` : liste calculée à chaque lancement (`pacman -Qqe`, AUR via `pacman -Qqm`),
+    descriptions françaises dans `aide/outils.txt` (sinon description pacman « à traduire »),
+    origine : partie 43PR ou « Ajouts Kévin » de packages.txt, ou ligne « **Paquets** » /
+    commande pacman de ce journal ; sinon « ⚠ NON SUIVI ».
+- **Constat au 14/12/2026** : 15 paquets non suivis : socle de l'installation Arch (base,
+  linux, linux-firmware, intel-ucode, mesa, vulkan-intel, intel-media-driver, sof-firmware,
+  sudo, nano, man-db, btrfs-progs), intel-gpu-tools, wev, yay-bin-debug.
+- **Détails** : les couleurs suivent le thème (palette 16 couleurs du terminal, `fzf
+  --color=16`). La fenêtre utilise `remember_window_size=no`, sinon kitty impose la taille
+  de sa dernière fenêtre et ignore la règle `size`. Hyprland : motif de classe en
+  expression régulière (`^(aide-memoire)$`), pas en motif Lua.
+- **Fichiers dépôt** : `bin/raccourcis`, `bin/outils`, `aide/aide_commun.py`,
+  `aide/extraire-raccourcis.lua`, `aide/raccourcis.txt`, `aide/outils.txt`,
+  `.config/hypr/keybinds.lua`, `.config/hypr/rules.lua`, `AIDE-MEMOIRE.md`, `packages.txt`.
+- **Hors dépôt** : liens `~/.local/bin/raccourcis` et `~/.local/bin/outils` (le PATH de
+  zsh contient déjà `~/.local/bin`, ligne 93 du .zshrc).
+- **Paquets** : `lua` (déjà présent comme dépendance, rendu explicite), `fzf` (déjà suivi).
+- **Statut** : actif.
+
 ---
 
 ## Réinstallation
@@ -335,6 +368,11 @@ mkdir -p ~/.local/share/applications
 for f in bluetui wlctl; do
     ln -sfn ~/dotfiles/home/.local/share/applications/$f.desktop ~/.local/share/applications/$f.desktop
 done
+
+# Commandes raccourcis et outils (Super+F1 / Super+F2)
+mkdir -p ~/.local/bin
+ln -sfn ~/dotfiles/bin/raccourcis ~/.local/bin/raccourcis
+ln -sfn ~/dotfiles/bin/outils ~/.local/bin/outils
 
 # Firefox navigateur par défaut
 env -u BROWSER xdg-settings set default-web-browser firefox.desktop

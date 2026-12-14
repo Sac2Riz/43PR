@@ -1,0 +1,141 @@
+# ~/dotfiles/aide/outils.txt — descriptions françaises pour la commande « outils ».
+#
+# Format :   paquet | catégorie | description | commande pour le lancer (vide si aucune)
+# Catégories : bureau, terminal, reseau, son, dev, internet, systeme, biblio
+# Un paquet installé absent de ce fichier s'affiche avec la description anglaise de pacman,
+# marquée « à traduire ». L'origine (43PR, ajout Kévin, AUR, non suivi) est calculée
+# automatiquement à partir de packages.txt, MODIFICATIONS.md et pacman.
+
+# ---- Bureau Hyprland
+hyprland                    | bureau   | gestionnaire de fenêtres Wayland : le bureau lui-même | Hyprland
+quickshell                  | bureau   | barre, lanceur, notifications, verrouillage, réglages (Super+I) | qs
+hypridle                    | bureau   | veille auto : verrouille à 15 min, éteint l'écran à 30 min, met en veille à 1 h |
+hyprpolkitagent             | bureau   | fenêtre de mot de passe quand une appli demande les droits administrateur |
+awww                        | bureau   | affiche le fond d'écran (avec transitions) | awww
+mpvpaper                    | bureau   | fonds d'écran vidéo animés (non utilisés : batterie) | mpvpaper
+matugen                     | bureau   | génère les couleurs du thème à partir du fond d'écran | matugen
+grim                        | bureau   | prend les captures d'écran (touche Suppr) | grim
+slurp                       | bureau   | sélection d'une zone à la souris (captures, OCR) | slurp
+tesseract                   | bureau   | reconnaissance de texte (OCR) de Maj+F12 | tesseract
+tesseract-data-eng          | bureau   | langue anglaise pour l'OCR |
+gpu-screen-recorder         | bureau   | enregistrement vidéo de l'écran (Super+R) | gpu-screen-recorder
+cliphist                    | bureau   | historique du presse-papiers (Super+V) | cliphist
+wl-clipboard                | bureau   | copier / coller en ligne de commande | wl-copy, wl-paste
+gammastep                   | bureau   | filtre de lumière bleue le soir (mode nuit) | gammastep
+libnotify                   | bureau   | envoi de notifications depuis les scripts | notify-send
+xdg-desktop-portal-hyprland | bureau   | partage d'écran et captures pour les applis (visio…) |
+xdg-desktop-portal-gtk      | bureau   | fenêtres « Ouvrir / Enregistrer » des applis |
+xorg-xwayland               | bureau   | fait tourner les anciennes applis X11 sous Wayland |
+xdg-user-dirs               | bureau   | crée les dossiers Documents, Images, Téléchargements… | xdg-user-dirs-update
+xdg-utils                   | bureau   | ouvre fichiers et liens avec la bonne appli | xdg-open
+nwg-look                    | bureau   | réglages d'apparence des applis GTK (thème, icônes, police) | nwg-look
+adw-gtk-theme               | bureau   | thème des applis GTK 3 assorti à GNOME / libadwaita |
+gnome-themes-extra          | bureau   | thèmes GTK complémentaires (contraste élevé) |
+papirus-icon-theme          | bureau   | jeu d'icônes Papirus |
+papirus-folders             | bureau   | change la couleur des dossiers Papirus | papirus-folders
+otf-font-awesome            | bureau   | police d'icônes (barre) |
+ttf-tabler-icons            | bureau   | police d'icônes (barre, Quickshell) |
+ttf-jetbrains-mono-nerd     | bureau   | police du terminal (JetBrains Mono + icônes) |
+ttf-iosevka-nerd            | bureau   | police à chasse fixe Iosevka avec icônes |
+ttf-roboto-mono             | bureau   | police à chasse fixe Roboto Mono |
+zenity                      | bureau   | boîtes de dialogue graphiques pour les scripts | zenity
+blueman                     | reseau   | gestion Bluetooth graphique (icône, appairage) | blueman-manager
+
+# ---- Terminal et fichiers
+kitty                       | terminal | terminal (Super+T) | kitty
+zsh                         | terminal | interpréteur de commandes (shell) | zsh
+zsh-autocomplete            | terminal | complétion en direct pendant la frappe |
+zsh-autosuggestions         | terminal | suggestions grisées d'après l'historique (→ pour accepter) |
+zsh-syntax-highlighting     | terminal | couleurs des commandes tapées (rouge = commande inconnue) |
+starship                    | terminal | invite de commande (dossier, branche git…) | starship
+eza                         | terminal | « ls » amélioré, avec icônes et couleurs | eza
+yazi                        | terminal | gestionnaire de fichiers en terminal, avec aperçu des images et PDF | yazi
+fd                          | terminal | recherche de fichiers par nom, rapide (utilisé par yazi) | fd
+ripgrep                     | terminal | recherche de texte dans les fichiers (utilisé par yazi) | rg
+fzf                         | terminal | recherche floue interactive (raccourcis, outils, yazi) | fzf
+zoxide                      | terminal | retient les dossiers fréquents (touche Z de yazi ; « z » non activé dans zsh) | zoxide
+7zip                        | terminal | archives 7z, zip, rar… (aperçus yazi) | 7z
+unzip                       | terminal | décompresser les .zip | unzip
+poppler                     | terminal | lecture des PDF (aperçus yazi) | pdftotext
+thunar                      | terminal | gestionnaire de fichiers graphique (Super+E) | thunar
+thunar-archive-plugin       | terminal | « Compresser / Extraire » dans le menu de Thunar |
+thunar-volman               | terminal | monte automatiquement clés USB et disques |
+gvfs                        | terminal | corbeille, disques et partages réseau dans Thunar |
+tumbler                     | terminal | vignettes des images dans Thunar |
+ffmpegthumbnailer           | terminal | vignettes des vidéos dans Thunar |
+xed                         | terminal | éditeur de texte graphique simple | xed
+nano                        | terminal | éditeur de texte simple en terminal | nano
+ncdu                        | terminal | qu'est-ce qui prend de la place sur le disque ? | ncdu
+btop                        | terminal | moniteur système : processus, CPU, mémoire | btop
+fastfetch                   | terminal | résumé du système avec logo | fastfetch
+cava                        | terminal | visualiseur audio | cava
+cmatrix                     | terminal | pluie de caractères façon Matrix (pour le plaisir) | cmatrix
+man-db                      | terminal | pages de manuel des commandes | man
+jq                          | terminal | lecture de JSON dans les scripts | jq
+
+# ---- Réseau et Bluetooth
+networkmanager              | reseau   | gestion du Wi-Fi et des connexions | nmcli
+network-manager-applet      | reseau   | icône réseau (lancée au démarrage) | nm-applet
+wlctl-bin                   | reseau   | Wi-Fi en terminal (attention : d supprime un réseau enregistré) | wlctl
+bluez                       | reseau   | service Bluetooth |
+bluez-utils                 | reseau   | Bluetooth en ligne de commande | bluetoothctl
+bluetui                     | reseau   | Bluetooth en terminal | bluetui
+
+# ---- Son
+pipewire                    | son      | serveur audio et vidéo |
+pipewire-audio              | son      | prise en charge audio de PipeWire |
+pipewire-pulse              | son      | compatibilité avec les applis PulseAudio |
+wireplumber                 | son      | choisit les sorties / entrées audio | wpctl
+wiremix                     | son      | mixeur audio en terminal | wiremix
+pavucontrol                 | son      | mixeur audio graphique | pavucontrol
+playerctl                   | son      | lecture / pause / piste suivante (touches multimédia) | playerctl
+mpv                         | son      | lecteur vidéo et audio | mpv
+ffmpeg                      | son      | conversion et enregistrement audio / vidéo | ffmpeg
+imagemagick                 | son      | conversion et retouche d'images en ligne de commande | magick
+sof-firmware                | son      | micrologiciel de la puce son du portable |
+
+# ---- Développement
+git                         | dev      | gestion de versions (dépôt ~/dotfiles) | git
+github-cli                  | dev      | GitHub en ligne de commande (jeton dans le trousseau) | gh
+visual-studio-code-bin      | dev      | VS Code, version Microsoft (extensions compatibles) | code
+base-devel                  | dev      | outils de compilation (nécessaires pour l'AUR) |
+yay-bin                     | dev      | installe et met à jour les paquets de l'AUR | yay
+yay-bin-debug               | dev      | symboles de débogage de yay (inutile au quotidien) |
+wev                         | dev      | affiche les touches reçues (diagnostic clavier) | wev
+python-gobject              | dev      | Python pour GTK (scripts du thème, navigateur par défaut) |
+
+# ---- Internet et communication
+firefox                     | internet | navigateur web (Super+B) | firefox
+discord                     | internet | discussions et appels | discord
+flatpak                     | internet | applications Flatpak (Flathub) | flatpak
+
+# ---- Système
+base                        | systeme  | socle minimal d'Arch Linux |
+linux                       | systeme  | noyau Linux |
+linux-firmware              | systeme  | micrologiciels du matériel (Wi-Fi, etc.) |
+intel-ucode                 | systeme  | correctifs du processeur Intel, chargés au démarrage |
+mesa                        | systeme  | pilote graphique OpenGL |
+vulkan-intel                | systeme  | pilote graphique Vulkan (Intel) |
+intel-media-driver          | systeme  | décodage vidéo matériel (vidéos moins gourmandes en batterie) |
+intel-gpu-tools             | systeme  | occupation de la carte graphique Intel | intel_gpu_top
+nvtop                       | systeme  | moniteur de la carte graphique | nvtop
+btrfs-progs                 | systeme  | outils du système de fichiers btrfs | btrfs
+snapper                     | systeme  | instantanés du système (retour en arrière) | snapper
+snap-pac                    | systeme  | instantané automatique avant / après chaque pacman |
+zram-generator              | systeme  | mémoire d'échange compressée en RAM (zram) |
+sudo                        | systeme  | lancer une commande en administrateur | sudo
+gnome-keyring               | systeme  | trousseau chiffré des mots de passe (jeton GitHub) |
+brightnessctl               | systeme  | luminosité écran et rétroéclairage clavier | brightnessctl
+upower                      | systeme  | état de la batterie (barre) | upower
+power-profiles-daemon       | systeme  | profils d'énergie (économie, équilibré, performance) | powerprofilesctl
+lm_sensors                  | systeme  | températures du processeur (barre) | sensors
+dmidecode                   | systeme  | informations sur le matériel | dmidecode
+socat                       | systeme  | communication entre scripts et Hyprland | socat
+
+# ---- Bibliothèques et dépendances
+gtk3                        | biblio   | bibliothèque graphique GTK 3 |
+gtk4                        | biblio   | bibliothèque graphique GTK 4 |
+qt6-wayland                 | biblio   | Qt sous Wayland (Quickshell) |
+qt6-5compat                 | biblio   | compatibilité Qt 5 (Quickshell) |
+dconf                       | biblio   | base de réglages des applis GTK |
+gsettings-desktop-schemas   | biblio   | réglages communs des applis GTK |
