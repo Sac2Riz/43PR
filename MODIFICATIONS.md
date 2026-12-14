@@ -264,6 +264,13 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 - **Paquets** : `gnome-keyring`, `libsecret`.
 - **Statut** : en cours (reconnexion et nouveau `gh auth login` à faire).
 
+### Aide-mémoire (14/12/2026)
+- **Quoi** : `AIDE-MEMOIRE.md` à la racine du dépôt : raccourcis Hyprland (relevés avec
+  `hyprctl binds`), touches Fn, hypridle, outils en terminal, paquets, snapper, git, gh.
+- **Pourquoi** : retrouver rapidement les raccourcis et commandes de cette installation.
+- **Fichiers dépôt** : `AIDE-MEMOIRE.md` (à mettre à jour quand un raccourci change).
+- **Statut** : actif.
+
 ---
 
 ## Réinstallation
