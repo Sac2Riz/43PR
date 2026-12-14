@@ -155,6 +155,22 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 - **Paquets** : `hypridle`.
 - **Statut** : actif.
 
+### Incident : profil Wi-Fi de la box supprimé pendant un test (14/12/2026)
+- **Quoi** : le profil NetworkManager du Wi-Fi de la box (`SSID de la box`) a été supprimé
+  à 19:02:22 ; seul `lo` restait dans `nmcli connection show`. Profil recréé à la main
+  par Kévin (le mot de passe n'est noté nulle part dans ce dépôt).
+- **Cause** : lancement automatique de `wlctl` par Claude Code dans un pseudo-terminal
+  (`script -qec "timeout 3 wlctl"`) pour vérifier qu'il démarrait.
+  `journalctl -u NetworkManager` : `audit: op="connection-delete" name="SSID de la box"
+  pid=148391 uid=1000 result="success"`, 0,15 s après le démarrage de wlctl, dont la
+  sortie affichait « … is removed ». Le déclencheur exact n'est pas connu (probablement
+  des octets reçus sur l'entrée du terminal et interprétés comme la touche « oublier
+  ce réseau ») ; il n'a pas été reproduit volontairement.
+- **Règle adoptée** : ne jamais lancer d'outil réseau interactif (wlctl, nmtui, bluetui…)
+  en test automatique ; vérifier seulement `--version` / `--help`. Ajoutée à CLAUDE.md.
+- **Fichiers / paquets / hors dépôt** : aucun changement de configuration réseau.
+- **Statut** : résolu (profil recréé, connexion rétablie).
+
 ---
 
 ## Réinstallation

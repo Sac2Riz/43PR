@@ -19,3 +19,6 @@ Règles
  changements hors dépôt (copiés dans ~/dotfiles/system/ en reproduisant leur chemin),
  statut (actif / abandonné avec date), et la section « Réinstallation » en fin de fichier
 -Nouveaux paquets : les ajouter à packages.txt dans la section « # Ajouts Kévin »
+-Ne jamais lancer d'outil réseau interactif (wlctl, nmtui, bluetui…) en test automatique :
+ vérifier seulement qu'ils démarrent avec --version ou --help (incident du 14/12/2026,
+ voir MODIFICATIONS.md). Ne jamais écrire de mot de passe Wi-Fi dans le dépôt
