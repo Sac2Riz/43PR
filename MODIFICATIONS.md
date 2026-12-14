@@ -194,6 +194,17 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
   (officiels), `wlctl-bin visual-studio-code-bin` (AUR).
 - **Statut** : actif.
 
+### kitty en Wayland natif (14/12/2026)
+- **Quoi** : `linux_display_server auto` (au lieu de `x11`) dans `kitty.conf`.
+- **Pourquoi** : kitty tournait sous XWayland (`hyprctl clients` : `xwayland = True`).
+  Cause : le dépôt amont (commit a3d1a92) force `x11` pour contourner un échec d'EGL sur
+  les vieux GPU Intel Ivy Bridge (HD 4000). L'UHD 620 gère EGL : test en Wayland sans
+  erreur, nouvelles fenêtres `xwayland = False`. Aucune variable d'environnement de
+  `hyprland.lua` ne forçait X11.
+- **À surveiller** : une mise à jour du dépôt amont (`update.sh`) peut remettre `x11`.
+- **Fichiers dépôt** : `.config/kitty/kitty.conf`.
+- **Statut** : actif.
+
 ---
 
 ## Réinstallation
