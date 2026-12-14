@@ -45,6 +45,7 @@ hl.env("MOZ_ENABLE_WAYLAND", "1")
 hl.config({
     input = {
         kb_layout = "fr",
+        kb_options = "caps:digits_row", -- Verr. Maj donne aussi les chiffres (comme Windows)
         follow_mouse = 1,
         sensitivity = 0.5,
         touchpad = {

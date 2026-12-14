@@ -105,6 +105,15 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
   `.config/quickshell/modules/settings/pages/KeybindsPage.qml`.
 - **Statut** : actif.
 
+### Verr. Maj donne les chiffres (14/12/2026)
+- **Quoi** : `kb_options = "caps:digits_row"` dans le bloc `input` de `hyprland.lua`.
+- **Pourquoi** : comportement de Windows : avec Verr. Maj, la rangée du haut donne
+  1 2 3… sans tenir Maj, en plus des majuscules. Les autres touches (ù , ; : ! etc.)
+  ne changent pas. Préféré à `caps:shiftlock`, qui verrouille Maj sur *toutes* les
+  touches (ù → %, ! → §, ; → .…).
+- **Fichiers dépôt** : `.config/hypr/hyprland.lua`.
+- **Statut** : actif.
+
 ---
 
 ## Réinstallation
