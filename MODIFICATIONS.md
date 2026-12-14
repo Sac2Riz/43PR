@@ -262,7 +262,9 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 - **Hors dépôt** : `/etc/pam.d/login` (sauvegarde de l'original :
   `/etc/pam.d/login.avant-keyring`), trousseau `~/.local/share/keyrings/`.
 - **Paquets** : `gnome-keyring`, `libsecret`.
-- **Statut** : en cours (reconnexion et nouveau `gh auth login` à faire).
+- **Vérification** : après redémarrage, `gkr-pam: unlocked login keyring` dans le journal ;
+  `gh auth status` affiche `(keyring)` et `hosts.yml` ne contient plus `oauth_token`.
+- **Statut** : actif.
 
 ### Aide-mémoire (14/12/2026)
 - **Quoi** : `AIDE-MEMOIRE.md` à la racine du dépôt : raccourcis Hyprland (relevés avec
