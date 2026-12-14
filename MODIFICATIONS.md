@@ -114,6 +114,25 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 - **Fichiers dépôt** : `.config/hypr/hyprland.lua`.
 - **Statut** : actif.
 
+### Rétroéclairage du clavier : diagnostic, aucune modification (14/12/2026)
+- **Symptôme** : rétroéclairage du clavier éteint, semblait ne pas fonctionner.
+- **Diagnostic** :
+  - `brightnessctl --list` : périphérique `asus::kbd_backlight` présent (niveaux 0 à 3),
+    piloté par `asus-nb-wmi` ; il était à 0.
+  - `brightnessctl -d asus::kbd_backlight set 2` fonctionne sans root (accès via
+    systemd-logind) : aucun groupe ni règle udev nécessaire.
+  - Test wev + relevé des niveaux : **Fn+F7** fait tourner 0 → 1 → 2 → 3 → 0. La touche
+    est gérée par le noyau (`asus-nb-wmi`) et n'envoie aucun `XF86KbdBrightnessUp/Down`
+    à Hyprland : un raccourci dans keybinds.lua serait inutile.
+  - Fn+F2/F3 (volume) et Fn+F4/F5 (luminosité écran) fonctionnent via les raccourcis
+    existants de keybinds.lua.
+- **Cause** : le niveau était à 0 et `systemd-backlight@leds:asus::kbd_backlight`
+  restaure au démarrage le niveau de l'extinction précédente ; il suffit d'appuyer
+  sur Fn+F7.
+- **Fichiers dépôt / paquets / hors dépôt** : aucun (`wev` installé pour le diagnostic,
+  non ajouté à packages.txt).
+- **Statut** : sans objet (fonctionne d'origine).
+
 ---
 
 ## Réinstallation
