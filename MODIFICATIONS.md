@@ -233,6 +233,18 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 - **Fichiers dépôt** : les trois scripts ci-dessus (droits seulement).
 - **Statut** : actif.
 
+### github-cli et publication du dépôt (14/12/2026)
+- **Quoi** : installation de `github-cli`, connexion avec `gh auth login` (GitHub.com,
+  HTTPS, identifiants git gérés par gh, connexion par le navigateur), puis
+  `git push origin main` vers le fork public `Sac2Riz/43PR`.
+- **Avant publication** : le nom du réseau Wi-Fi (cité dans l'entrée de l'incident) a été
+  remplacé par « SSID de la box » et les commits locaux non poussés ont été réécrits
+  (`git filter-branch`), pour qu'il n'apparaisse pas dans l'historique public. Règle
+  ajoutée à CLAUDE.md.
+- **Hors dépôt** : `~/.config/gh/` (jeton d'accès : ne jamais l'ajouter au dépôt).
+- **Paquets** : `github-cli`.
+- **Statut** : actif.
+
 ---
 
 ## Réinstallation
@@ -294,4 +306,7 @@ done
 # Firefox navigateur par défaut
 env -u BROWSER xdg-settings set default-web-browser firefox.desktop
 xdg-mime default firefox.desktop x-scheme-handler/http x-scheme-handler/https text/html application/xhtml+xml
+
+# GitHub (connexion interactive : GitHub.com, HTTPS, Yes, navigateur)
+gh auth login
 ```
