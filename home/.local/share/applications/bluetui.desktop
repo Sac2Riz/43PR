@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=bluetui
+GenericName=Bluetooth
+Comment=Gérer le Bluetooth dans le terminal
+Exec=bluetui
+TryExec=bluetui
+Terminal=true
+Icon=bluetooth
+Categories=Settings;HardwareSettings;ConsoleOnly;
+Keywords=bt;casque;souris;

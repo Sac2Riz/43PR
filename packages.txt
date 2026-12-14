@@ -198,3 +198,15 @@ snapper
 snap-pac
 firefox
 hypridle
+yazi                     # gestionnaire de fichiers terminal
+poppler                  # yazi : aperçu PDF
+fd                       # yazi : recherche de fichiers
+ripgrep                  # yazi : recherche dans le contenu
+fzf                      # yazi : recherche floue
+zoxide                   # yazi : dossiers fréquents
+7zip                     # yazi : aperçu des archives
+bluetui                  # Bluetooth en terminal
+wlctl-bin                # Wi-Fi en terminal (NetworkManager, AUR)
+wiremix                  # mixeur PipeWire en terminal
+visual-studio-code-bin   # VS Code Microsoft (AUR)
+discord

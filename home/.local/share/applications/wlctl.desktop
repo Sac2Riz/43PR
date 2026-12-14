@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=wlctl
+GenericName=Wi-Fi
+Comment=Gérer le Wi-Fi (NetworkManager) dans le terminal
+Exec=wlctl
+TryExec=wlctl
+Terminal=true
+Icon=network-wireless
+Categories=Network;ConsoleOnly;
+Keywords=wifi;wlan;network;réseau;

@@ -171,6 +171,29 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 - **Fichiers / paquets / hors dépôt** : aucun changement de configuration réseau.
 - **Statut** : résolu (profil recréé, connexion rétablie).
 
+### Applications : yazi, bluetui, wlctl, wiremix, VS Code, Discord (14/12/2026)
+- **Quoi** :
+  - `yazi` + `poppler fd ripgrep fzf zoxide 7zip` (aperçus et recherche) ;
+  - `bluetui` (Bluetooth), `wlctl-bin` (Wi-Fi via NetworkManager, fork d'impala ;
+    ni impala ni iwd installés, configuration réseau inchangée), `wiremix` (audio PipeWire) ;
+  - `visual-studio-code-bin` (version Microsoft, pour la compatibilité des extensions) ;
+  - `discord`.
+- **Wayland** : VS Code et Discord tournent en Wayland natif (`xwayland = False` dans
+  `hyprctl clients`). Pour VS Code, `~/.config/code-flags.conf` (lu par `/usr/bin/code`)
+  rend le choix explicite : `--ozone-platform-hint=auto` et `--enable-wayland-ime`.
+- **Lanceur** : yazi, wiremix, VS Code et Discord ont leur propre entrée `.desktop`.
+  Entrées ajoutées pour bluetui et wlctl (`Terminal=true` : le lanceur Quickshell les
+  ouvre dans kitty).
+- **Vérifications** : `--version` pour les outils en terminal ; yazi lancé 3 s sans erreur.
+  Voir l'incident Wi-Fi ci-dessus : les outils réseau ne sont plus lancés en test automatique.
+- **Fichiers dépôt** : `.config/code-flags.conf` (lié par install.sh),
+  `home/.local/share/applications/bluetui.desktop`,
+  `home/.local/share/applications/wlctl.desktop`, `packages.txt`.
+- **Hors dépôt** : liens `~/.local/share/applications/{bluetui,wlctl}.desktop` vers le dépôt.
+- **Paquets** : `yazi poppler fd ripgrep fzf zoxide 7zip bluetui wiremix discord`
+  (officiels), `wlctl-bin visual-studio-code-bin` (AUR).
+- **Statut** : actif.
+
 ---
 
 ## Réinstallation
@@ -216,4 +239,10 @@ ln -sfn ~/dotfiles/home/.zprofile ~/.zprofile
 
 # hypridle (normalement déjà fait par install.sh via USER_SERVICES)
 systemctl --user enable --now hypridle.service
+
+# Entrées du lanceur pour bluetui et wlctl
+mkdir -p ~/.local/share/applications
+for f in bluetui wlctl; do
+    ln -sfn ~/dotfiles/home/.local/share/applications/$f.desktop ~/.local/share/applications/$f.desktop
+done
 ```
