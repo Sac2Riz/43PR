@@ -90,6 +90,23 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 
 ---
 
+## Personnalisations
+
+### Raccourcis compatibles AZERTY (14/12/2026)
+- **Quoi** : les raccourcis des espaces de travail (Super+1…0, Super+Maj+1…0) utilisent
+  les codes de touches `code:10` à `code:19` ; le menu d'alimentation passe de `GRAVE`
+  à `twosuperior` (touche ²) et le thème clair/sombre de `period` à `colon` (touche :).
+  La page Réglages > Raccourcis de Quickshell affiche ces valeurs par défaut et sait
+  enregistrer les touches ² et :.
+- **Pourquoi** : Hyprland compare le symbole produit par la touche *sans* modificateur.
+  En AZERTY, la rangée du haut donne & é " ' ( … et non 1 2 3, la touche ` n'existe pas,
+  et le point demande Maj : ces raccourcis ne se déclenchaient jamais.
+- **Fichiers dépôt** : `.config/hypr/keybinds.lua`,
+  `.config/quickshell/modules/settings/pages/KeybindsPage.qml`.
+- **Statut** : actif.
+
+---
+
 ## Réinstallation
 
 Ordre des opérations sur une installation neuve (Arch installé sur btrfs avec les

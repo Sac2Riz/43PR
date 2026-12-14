@@ -61,14 +61,14 @@ Item {
         { id: "fullscreen",    label: "FULLSCREEN",                  def: "F" },
         { id: "float",         label: "FLOATING WINDOW",             def: "Space" },
         { id: "lock",          label: "LOCK SCREEN",                 def: "Tab" },
-        { id: "power",         label: "POWER MENU",                  def: "GRAVE" },
+        { id: "power",         label: "POWER MENU",                  def: "twosuperior" },
         { id: "opacity",       label: "OPACITY",                     def: "O" },
         { id: "clipboard",     label: "CLIPBOARD",                   def: "V" },
         { id: "todo",          label: "NOTES & REMINDERS",           def: "C" },
         { id: "colorpicker",   label: "COLOR PICKER",                def: "SHIFT + C" },
         { id: "wallpapers",    label: "WALLPAPERS PICKER",           def: "W" },
         { id: "record",        label: "TOGGLE SCREEN RECORDING",     def: "R" },
-        { id: "theme",         label: "TOGGLE DARK/LIGHT MODE",      def: "period" },
+        { id: "theme",         label: "TOGGLE DARK/LIGHT MODE",      def: "colon" },
         { id: "bar",           label: "TOGGLE BAR",                  def: "SHIFT + W" },
         { id: "layout",        label: "KB LAYOUT",                   def: "X" },
         { id: "mic",           label: "TOGGLE MIC MUTE",             def: "M" },
@@ -184,7 +184,7 @@ Item {
     readonly property var keySymbols: ({
         period: ".", comma: ",", slash: "/", minus: "-", equal: "=",
         semicolon: ";", apostrophe: "'", bracketleft: "[", bracketright: "]",
-        backslash: "\\", GRAVE: "`"
+        backslash: "\\", GRAVE: "`", twosuperior: "²", colon: ":"
     })
 
     function prettyKey(id) {
@@ -222,6 +222,8 @@ Item {
         if (k === Qt.Key_Up) return "Up"
         if (k === Qt.Key_Down) return "Down"
         if (k === Qt.Key_QuoteLeft || k === Qt.Key_AsciiTilde) return "GRAVE"
+        if (k === Qt.Key_twosuperior) return "twosuperior"   // AZERTY ²
+        if (k === Qt.Key_Colon) return "colon"               // AZERTY :
         if (k === Qt.Key_Print || k === Qt.Key_SysReq) return "Print"
         if (k === Qt.Key_Pause) return "Pause"
         if (k === Qt.Key_ScrollLock) return "Scroll_Lock"

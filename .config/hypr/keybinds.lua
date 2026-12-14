@@ -11,13 +11,13 @@ local files_key         = "E"
 local browser_key       = "B"
 local close_key         = "Q"
 local lock_key          = "Tab"
-local power_key         = "GRAVE"
+local power_key         = "twosuperior"   -- touche ² (AZERTY)
 local settings_key      = "I"
 local wallpapers_key    = "W"
 local colorpicker_key   = "SHIFT + C"
 local fullscreen_key    = "F"
 local opacity_key       = "O"
-local theme_key         = "period"
+local theme_key         = "colon"         -- touche : (AZERTY)
 local todo_key          = "C"
 local bar_key           = "SHIFT + W"
 local clipboard_key     = "V"
@@ -251,8 +251,10 @@ bind(mainMod .. " + code:86", function() zoomfunction(0.3) end, { repeating = tr
 bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl set 5%+"), { locked = true, repeating = true })
 bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%-"), { locked = true, repeating = true })
 
+-- Codes de touches (10 à 19 = rangée du haut) : en AZERTY, ces touches donnent
+-- & é " ' ( … sans Maj, donc les noms 1…0 ne correspondraient jamais.
 for i = 1, 10 do
-    local key = i % 10
+    local key = "code:" .. (9 + i)
     bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
     bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
