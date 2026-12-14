@@ -204,6 +204,12 @@ sous-volumes `@`, `@home`, `@log`, `@pkg`, `@snapshots`).
 ### Avant `./install.sh`
 
 ```sh
+# Dépôt (en premier : les étapes suivantes lisent ~/dotfiles/system/)
+sudo pacman -S --needed git
+git clone https://github.com/Sac2Riz/43PR.git ~/dotfiles
+git -C ~/dotfiles config user.name "Sac2Riz"
+git -C ~/dotfiles config user.email "22239092+Sac2Riz@users.noreply.github.com"
+
 # fstab : retirer les subvolid= et vérifier fmask/dmask=0077 sur /boot
 sudo sed -i 's/,subvolid=[0-9]*//' /etc/fstab
 sudo nano /etc/fstab          # comparer avec system/etc/fstab (UUID différents !)
