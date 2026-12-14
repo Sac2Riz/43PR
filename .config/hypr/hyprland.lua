@@ -44,7 +44,7 @@ hl.env("MOZ_ENABLE_WAYLAND", "1")
 
 hl.config({
     input = {
-        kb_layout = "us",
+        kb_layout = "fr",
         follow_mouse = 1,
         sensitivity = 0.5,
         touchpad = {

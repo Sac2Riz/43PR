@@ -1,0 +1,22 @@
+# Static information about the filesystems.
+# See fstab(5) for details.
+
+# <file system> <dir> <type> <options> <dump> <pass>
+# /dev/nvme0n1p2 LABEL=ARCH
+UUID=442bb8d6-cc94-4cd0-bf7f-14f3d0eb2430	/         	btrfs     	rw,noatime,compress=zstd:3,ssd,discard=async,space_cache=v2,subvol=/@	0 0
+
+# /dev/nvme0n1p2 LABEL=ARCH
+UUID=442bb8d6-cc94-4cd0-bf7f-14f3d0eb2430	/home     	btrfs     	rw,noatime,compress=zstd:3,ssd,discard=async,space_cache=v2,subvol=/@home	0 0
+
+# /dev/nvme0n1p2 LABEL=ARCH
+UUID=442bb8d6-cc94-4cd0-bf7f-14f3d0eb2430	/var/log  	btrfs     	rw,noatime,compress=zstd:3,ssd,discard=async,space_cache=v2,subvol=/@log	0 0
+
+# /dev/nvme0n1p2 LABEL=ARCH
+UUID=442bb8d6-cc94-4cd0-bf7f-14f3d0eb2430	/var/cache/pacman/pkg	btrfs     	rw,noatime,compress=zstd:3,ssd,discard=async,space_cache=v2,subvol=/@pkg	0 0
+
+# /dev/nvme0n1p2 LABEL=ARCH
+UUID=442bb8d6-cc94-4cd0-bf7f-14f3d0eb2430	/.snapshots	btrfs     	rw,noatime,compress=zstd:3,ssd,discard=async,space_cache=v2,subvol=/@snapshots	0 0
+
+# /dev/nvme0n1p1 LABEL=EFI
+UUID=5882-9987      	/boot     	vfat      	rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=mixed,utf8,errors=remount-ro	0 2
+

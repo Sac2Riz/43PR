@@ -188,3 +188,12 @@ unzip
 # --------------------------------------------------
 
 python-gobject
+
+# --------------------------------------------------
+# Ajouts Kévin (voir MODIFICATIONS.md)
+# --------------------------------------------------
+
+zram-generator
+snapper
+snap-pac
+firefox
