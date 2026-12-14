@@ -205,6 +205,22 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 - **Fichiers dépôt** : `.config/kitty/kitty.conf`.
 - **Statut** : actif.
 
+### Firefox comme navigateur, Brave retiré de la config (14/12/2026)
+- **Quoi** : `browser = "firefox"` dans `hyprland.lua` ; règle de fenêtre Brave (en
+  commentaire) adaptée à Firefox dans `rules.lua` ; Firefox défini comme navigateur par
+  défaut XDG (`xdg-settings` + `xdg-mime` pour http, https, text/html, xhtml).
+- **Pourquoi** : le dépôt amont utilise Brave, non installé et non voulu. Super+B
+  (`default-browser.py`) et `$BROWSER` (terminal, VS Code) lisent le navigateur XDG par
+  défaut : il est maintenant fixé explicitement, au lieu de dépendre du fait que Firefox
+  soit le seul navigateur installé.
+- **Non modifié** : les listes de navigateurs pris en charge de Quickshell
+  (`KeybindsPage.qml` : choix dans Réglages, affiché seulement si installé ;
+  `Bar.qml`, `MediaOsd.qml` : détection des lecteurs multimédias). Firefox y figure déjà.
+- **Fichiers dépôt** : `.config/hypr/hyprland.lua`, `.config/hypr/rules.lua`.
+- **Hors dépôt** : `~/.config/mimeapps.list` (fichier réécrit par les applications, donc
+  non lié au dépôt : à refaire avec les commandes de la section Réinstallation).
+- **Statut** : actif.
+
 ---
 
 ## Réinstallation
@@ -262,4 +278,8 @@ mkdir -p ~/.local/share/applications
 for f in bluetui wlctl; do
     ln -sfn ~/dotfiles/home/.local/share/applications/$f.desktop ~/.local/share/applications/$f.desktop
 done
+
+# Firefox navigateur par défaut
+env -u BROWSER xdg-settings set default-web-browser firefox.desktop
+xdg-mime default firefox.desktop x-scheme-handler/http x-scheme-handler/https text/html application/xhtml+xml
 ```

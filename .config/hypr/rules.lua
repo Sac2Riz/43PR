@@ -35,8 +35,8 @@ hl.layer_rule({
     ignore_alpha = 0.01,
 })
 --hl.window_rule({
---    name = "brave",
---    match = { class = "^brave-browser$" },
+--    name = "firefox",
+--    match = { class = "^firefox$" },
 --    opacity = "1.0 override",
 --})
 

@@ -6,7 +6,7 @@
 mainMod    = "SUPER"
 terminal   = "kitty"
 fileManager = "thunar"
-browser    = "brave"
+browser    = "firefox"
 
 -- Overrides written by Quickshell (Settings > Configs): mainMod, browser.
 -- Must load before keybinds.lua, which reads these globals when binding.
