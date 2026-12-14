@@ -245,6 +245,25 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 - **Paquets** : `github-cli`.
 - **Statut** : actif.
 
+### Jeton GitHub dans le trousseau chiffré (gnome-keyring) (14/12/2026)
+- **Quoi** :
+  - `.config/gh/` ajouté au `.gitignore` (vérifié avec `git check-ignore`) ;
+  - gnome-keyring installé, démarré par le socket systemd utilisateur
+    `gnome-keyring-daemon.socket` (activé par le paquet, ajouté à `USER_SERVICES` dans
+    `install.sh`) ;
+  - `/etc/pam.d/login` : `pam_gnome_keyring.so` (lignes `optional`) pour créer et
+    déverrouiller le trousseau « login » avec le mot de passe de session sur le TTY1 ;
+  - `gh auth logout` puis `gh auth login` pour ranger le jeton dans le trousseau.
+- **Pourquoi** : `gh auth login` avait écrit le jeton en clair dans
+  `~/.config/gh/hosts.yml` (droits 600, jamais suivi par git : aucun `gho_` dans
+  l'historique). Avec un service Secret Service disponible, gh le range chiffré.
+- **Fichiers dépôt** : `.gitignore`, `install.sh`, `packages.txt`,
+  `system/etc/pam.d/login`.
+- **Hors dépôt** : `/etc/pam.d/login` (sauvegarde de l'original :
+  `/etc/pam.d/login.avant-keyring`), trousseau `~/.local/share/keyrings/`.
+- **Paquets** : `gnome-keyring`, `libsecret`.
+- **Statut** : en cours (reconnexion et nouveau `gh auth login` à faire).
+
 ---
 
 ## Réinstallation
@@ -279,6 +298,11 @@ sudo mkdir /.snapshots && sudo mount -a
 sudo cp ~/dotfiles/system/etc/snapper/configs/root /etc/snapper/configs/root
 sudo systemctl enable --now snapper-timeline.timer snapper-cleanup.timer
 
+# Trousseau déverrouillé à la connexion (PAM, lignes optional)
+sudo pacman -S --needed gnome-keyring libsecret
+sudo cp /etc/pam.d/login /etc/pam.d/login.avant-keyring
+sudo install -m 644 ~/dotfiles/system/etc/pam.d/login /etc/pam.d/login
+
 # yay
 sudo pacman -S --needed base-devel git
 git clone https://aur.archlinux.org/yay-bin.git /tmp/yay-bin
@@ -307,6 +331,8 @@ done
 env -u BROWSER xdg-settings set default-web-browser firefox.desktop
 xdg-mime default firefox.desktop x-scheme-handler/http x-scheme-handler/https text/html application/xhtml+xml
 
-# GitHub (connexion interactive : GitHub.com, HTTPS, Yes, navigateur)
+# GitHub (après une reconnexion pour que le trousseau soit ouvert ;
+# GitHub.com, HTTPS, Yes, navigateur) : le jeton va dans gnome-keyring
 gh auth login
+grep -q oauth_token ~/.config/gh/hosts.yml && echo 'ATTENTION : jeton en clair'
 ```

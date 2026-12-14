@@ -211,3 +211,5 @@ wiremix                  # mixeur PipeWire en terminal
 visual-studio-code-bin   # VS Code Microsoft (AUR)
 discord
 github-cli
+gnome-keyring            # trousseau chiffré (jeton gh)
+libsecret
