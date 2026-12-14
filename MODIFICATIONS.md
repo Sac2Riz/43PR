@@ -221,6 +221,18 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
   non lié au dépôt : à refaire avec les commandes de la section Réinstallation).
 - **Statut** : actif.
 
+### Droits d'exécution des scripts, réordonnancement de xed (14/12/2026)
+- **Quoi** : bit exécutable (755) commité pour `update-dot-cursor.py`,
+  `spotify-queue.py`, `spotify_cdp.py` ; changement de `xed/accels` annulé.
+- **Pourquoi** : `install.sh` (et `update.sh`) fait `chmod +x` sur tous les `.sh`/`.py`
+  de `.config`, ce qui laissait ces trois fichiers « modifiés » dans git. Une fois les
+  droits commités, la différence ne revient plus. `core.fileMode` est laissé à `true`
+  pour continuer à voir les vrais changements de droits. `xed/accels` : simple
+  déplacement d'une ligne commentée par xed, sans effet (s'il revient à chaque
+  utilisation de xed, envisager d'ignorer ce fichier).
+- **Fichiers dépôt** : les trois scripts ci-dessus (droits seulement).
+- **Statut** : actif.
+
 ---
 
 ## Réinstallation
