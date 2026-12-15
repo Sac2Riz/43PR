@@ -200,3 +200,5 @@ gnome-keyring            # trousseau chiffré (jeton gh)
 libsecret
 lua                      # commande « raccourcis » (lit la config Hyprland)
 udiskie                  # montage automatique des clés USB (remplace thunar-volman)
+waybar                   # barre (remplace la barre Quickshell)
+jq                       # compteur de notifications de waybar

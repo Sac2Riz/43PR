@@ -12,3 +12,6 @@
 
 # Ajout Kévin : cache Python des commandes raccourcis / outils
 __pycache__/
+
+# Ajout Kévin : couleurs de waybar, générées par le script de thème
+.config/waybar/colors.css

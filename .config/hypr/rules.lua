@@ -79,3 +79,12 @@ hl.window_rule({
     center = true,
     size = "1100 650",
 })
+
+-- bluetui / wlctl / wiremix ouverts depuis waybar (ajout Kévin, voir ~/.config/waybar/tui.sh)
+hl.window_rule({
+    name = "waybar-tui",
+    match = { class = "^(waybar-(bluetui|wlctl|wiremix))$" },
+    float = true,
+    center = true,
+    size = "900 600",
+})

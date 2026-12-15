@@ -33,6 +33,7 @@ hl.on("hyprland.start", function()
     -- live-wallpaper-pause.sh retiré (Kévin) : mpvpaper désinstallé
     hl.exec_cmd("udiskie")   -- ajout Kévin : montage automatique des clés USB
     hl.exec_cmd("QS_ICON_THEME=Papirus qs")
+    hl.exec_cmd("waybar")   -- ajout Kévin : barre waybar (la barre Quickshell est masquée)
 end)
 
 ---- ENVIRONMENT VARIABLES ----

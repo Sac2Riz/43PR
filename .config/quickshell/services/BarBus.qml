@@ -5,7 +5,7 @@ import Quickshell
 // Shared state between the per-edge Bar instances (see Bar.qml).
 Singleton {
     id: bus
-    property bool visible: true
+    property bool visible: false   // Kévin : barre Quickshell masquée, remplacée par waybar (Super+Maj+W : waybar)
     property bool dragging: false
     property string hoverEdge: ""
     property var bars: ({})            // "edge:screenName" -> bar window

@@ -26,7 +26,7 @@ Sections ajoutées à la main : `~/dotfiles/aide/raccourcis.txt` ; descriptions 
 | Super+I | réglages Quickshell |
 | Super+C | notes et rappels |
 | Super+W | choisir un fond d'écran |
-| Super+Maj+W | afficher / masquer la barre |
+| Super+Maj+W | afficher / masquer la barre (waybar) |
 | Super+O | opacité |
 | Super+: | thème clair / sombre |
 | Super+Maj+C | pipette à couleurs |
@@ -76,6 +76,15 @@ Sections ajoutées à la main : `~/dotfiles/aide/raccourcis.txt` ; descriptions 
 | Fn+F4 / Fn+F5 | luminosité de l'écran − / + |
 | Fn+F7 | rétroéclairage du clavier (cycle 0 → 1 → 2 → 3, géré par le noyau) |
 | Verr. Maj | majuscules **et** chiffres de la rangée du haut (comme Windows) |
+
+## Barre du haut (waybar)
+
+| Clic | Action |
+|---|---|
+| Wi-Fi / Bluetooth / son | wlctl / bluetui / wiremix en fenêtre flottante (2e clic : fermer) |
+| clic droit sur le son | couper / rétablir le son |
+| cloche (nombre de notifications) | panneau de notifications Quickshell ; clic droit : ne pas déranger |
+| logo à gauche | menu d'alimentation |
 
 ## Mise en veille automatique (hypridle)
 15 min sans activité : verrouillage · 30 min : écran éteint · 1 h : mise en veille.

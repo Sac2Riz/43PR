@@ -1,0 +1,12 @@
+/* Généré par le script de thème 43PR (theme.py) depuis ~/.config/43pr/templates/waybar-colors.css.
+   Ne pas modifier : suit le fond d'écran (matugen). Ajout Kévin. */
+@define-color background #{{bg|strip}};
+@define-color foreground #{{fg|strip}};
+
+@define-color gray-light #{{fg_dim|strip}};
+@define-color gray-mid   #{{fg_muted|strip}};
+@define-color gray-dark  #{{fg_faint|strip}};
+
+@define-color accent     #{{accent|strip}};
+@define-color danger     #{{danger|strip}};
+@define-color border     #{{border|strip}};

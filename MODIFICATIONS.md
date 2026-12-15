@@ -370,6 +370,47 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 - **Paquets** : aucun.
 - **Statut** : actif.
 
+### Barre : waybar remplace la barre Quickshell (15/12/2026)
+- **Quoi** : barre waybar d'après https://github.com/cooxeo/waybar-config (commit db4209c,
+  3 fichiers : config, style, palette grise), en haut. Quickshell reste lancé pour tout le
+  reste (verrouillage, menus, sélecteur de fonds, réglages, notifications, sons) ; seule sa
+  barre est masquée (`services/BarBus.qml` : `visible: false`).
+- **Adaptations de la config d'origine** :
+  - clics Bluetooth / Wi-Fi / son : bluetui / wlctl / wiremix dans un kitty flottant centré
+    900×600 (`tui.sh`, classe `waybar-<appli>`, règle `waybar-tui` de rules.lua), un second
+    clic referme ; clic droit sur le son : couper (l'original : blueman-manager,
+    nm-connection-editor, couper au clic gauche) ;
+  - marche/arrêt : menu d'alimentation Quickshell (`qs ipc call powermenu toggle`) ;
+    l'original faisait `hyprctl dispatch exit` (fermeture de session sans confirmation,
+    de plus invalide avec la config Lua de Hyprland 0.57) ;
+  - nouvelle icône de notifications (`notifications.sh`) : nombre = taille de l'historique
+    `~/.cache/43pr/notifications.json`, même calcul que la barre Quickshell (pas de notion de
+    « non lu » dans Quickshell) ; état « ne pas déranger » via `qs ipc call notifications
+    isDnd`. Clic : panneau Quickshell ancré au bord droit (`qs ipc call sidepanel toggleAt
+    <écran> right 40 0`, sinon il s'ouvre à gauche, ancienne place de la barre) ; clic
+    droit : ne pas déranger. Le panneau lui-même n'est pas modifié ;
+  - horloge en français (`locale` + format `{:L…}`), clic sur l'horloge (swaync) retiré,
+    police du calendrier corrigée (« Awaita Mono » n'existe pas) ;
+  - icône Wi-Fi selon le signal, couleurs d'alerte de la batterie (30 % / 20 %).
+- **Couleurs** : modèle `.config/43pr/templates/waybar-colors.css` ajouté aux cibles du script
+  de thème (`targets.toml`, cible `[waybar]`) → `~/.config/waybar/colors.css` (généré, ignoré
+  par git), waybar rechargé par SIGUSR2 à chaque changement de fond d'écran. Matugen et les
+  autres cibles inchangés.
+- **Raccourci** : Super+Maj+W affiche / masque waybar (`pkill -SIGUSR1 -x waybar`) au lieu de
+  la barre Quickshell.
+- **Piège rencontré** : les icônes Font Awesome (caractères spéciaux) se perdent si on recopie
+  la config à la main : config régénérée par script depuis le fichier original.
+- **Fichiers dépôt** : `.config/waybar/{config.jsonc,style.css,notifications.sh,tui.sh}`,
+  `.config/43pr/templates/waybar-colors.css`, `.config/43pr/targets.toml`,
+  `.config/quickshell/services/BarBus.qml`, `.config/hypr/hyprland.lua` (démarrage de waybar),
+  `.config/hypr/keybinds.lua`, `.config/hypr/rules.lua`, `.gitignore`, `packages.txt`,
+  `aide/outils.txt`, `aide/raccourcis.txt`, `AIDE-MEMOIRE.md`.
+- **Hors dépôt** : liens `~/.config/waybar/*` et `~/.config/43pr/templates/waybar-colors.css`
+  (créés par install.sh comme les autres fichiers de .config), `~/.config/waybar/colors.css`
+  (généré par `theme.py apply`).
+- **Paquets** : `waybar` (+ 13 dépendances), `jq` (déjà présent, rendu suivi).
+- **Statut** : actif.
+
 ---
 
 ## Réinstallation
@@ -440,6 +481,9 @@ ln -sfn ~/dotfiles/bin/outils ~/.local/bin/outils
 
 # yazi pour ouvrir les dossiers
 xdg-mime default yazi.desktop inode/directory
+
+# Couleurs de waybar (génère ~/.config/waybar/colors.css depuis la palette actuelle)
+python3 ~/.config/43pr/bin/theme.py apply
 
 # Firefox navigateur par défaut
 env -u BROWSER xdg-settings set default-web-browser firefox.desktop

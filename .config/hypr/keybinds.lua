@@ -160,7 +160,7 @@ bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 bind(mainMod .. " + Control_L", hl.dsp.window.drag(), { mouse = true })   -- aide: déplacer la fenêtre (maintenir, glisser un doigt sur le pavé)
 bind(mainMod .. " + Alt_L", hl.dsp.window.resize(), { mouse = true })     -- aide: redimensionner la fenêtre (maintenir, glisser un doigt sur le pavé)
 
-bind(mainMod .. " + " .. bar_key, hl.dsp.exec_cmd("qs ipc call bar toggle"))
+bind(mainMod .. " + " .. bar_key, hl.dsp.exec_cmd("pkill -SIGUSR1 -x waybar")) -- aide: afficher / masquer la barre (waybar)
 bind(mainMod .. " + " .. clipboard_key, hl.dsp.exec_cmd("qs ipc call launcher clipboard"))
 
 bind(shot_key, hl.dsp.exec_cmd([==[sh -c '

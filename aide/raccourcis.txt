@@ -139,6 +139,18 @@ Ctrl+= / Ctrl+-          | zoom + / −
 ! Les raccourcis avec ponctuation (` / \ ,) sont donnés pour un clavier US : Ctrl+K Ctrl+S montre l'équivalent AZERTY.
 
 # Source : README de wiremix 0.11 (/usr/share/doc/wiremix/README.md).
+[Barre du haut (waybar) | waybar]
+# Source : ~/.config/waybar/config.jsonc (clics définis à la main, ajout Kévin).
+clic sur Wi-Fi                 | wlctl dans une fenêtre flottante (2e clic : fermer)
+clic sur Bluetooth             | bluetui dans une fenêtre flottante (2e clic : fermer)
+clic sur le son                | wiremix dans une fenêtre flottante (2e clic : fermer)
+clic droit sur le son          | couper / rétablir le son
+clic sur la cloche             | panneau de notifications Quickshell (2e clic : fermer)
+clic droit sur la cloche       | ne pas déranger : oui / non
+clic sur le logo (à gauche)    | menu d'alimentation (éteindre, redémarrer, veille, quitter)
+survol de l'horloge            | calendrier du mois
+clic sur la batterie           | autre affichage du pourcentage
+
 [wiremix (son)]
 Tab / Maj+Tab            | onglet suivant / précédent
 ↑ ↓ (ou k j)             | choisir une ligne

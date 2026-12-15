@@ -8,7 +8,8 @@
 
 # ---- Bureau Hyprland
 hyprland                    | bureau   | gestionnaire de fenêtres Wayland : le bureau lui-même | Hyprland
-quickshell                  | bureau   | barre, lanceur, notifications, verrouillage, réglages (Super+I) | qs
+quickshell                  | bureau   | lanceur, notifications, verrouillage, réglages (Super+I) ; sa barre est masquée | qs
+waybar                      | bureau   | barre du haut (clics : Wi-Fi, Bluetooth, son, notifications) | waybar
 hypridle                    | bureau   | veille auto : verrouille à 15 min, éteint l'écran à 30 min, met en veille à 1 h |
 hyprpolkitagent             | bureau   | fenêtre de mot de passe quand une appli demande les droits administrateur |
 awww                        | bureau   | affiche le fond d'écran (avec transitions) | awww
@@ -61,7 +62,7 @@ fastfetch                   | terminal | résumé du système avec logo | fastfe
 cava                        | terminal | visualiseur audio | cava
 cmatrix                     | terminal | pluie de caractères façon Matrix (pour le plaisir) | cmatrix
 man-db                      | terminal | pages de manuel des commandes | man
-jq                          | terminal | lecture de JSON dans les scripts | jq
+jq                          | terminal | lecture de JSON dans les scripts (compteur de notifications de waybar) | jq
 
 # ---- Réseau et Bluetooth
 networkmanager              | reseau   | gestion du Wi-Fi et des connexions | nmcli
