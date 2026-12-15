@@ -10,6 +10,8 @@
 hyprland                    | bureau   | gestionnaire de fenêtres Wayland : le bureau lui-même | Hyprland
 quickshell                  | bureau   | lanceur, notifications, verrouillage, réglages (Super+I) ; sa barre est masquée | qs
 waybar                      | bureau   | barre du haut (clics : Wi-Fi, Bluetooth, son, notifications) | waybar
+greetd                      | systeme  | service d'écran de connexion au démarrage (tty1) |
+greetd-tuigreet             | systeme  | écran de connexion texte : identifiant, mot de passe, puis Hyprland | tuigreet
 hypridle                    | bureau   | veille auto : verrouille à 15 min, éteint l'écran à 30 min, met en veille à 1 h |
 hyprpolkitagent             | bureau   | fenêtre de mot de passe quand une appli demande les droits administrateur |
 awww                        | bureau   | affiche le fond d'écran (avec transitions) | awww

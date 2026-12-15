@@ -1,0 +1,12 @@
+# /etc/greetd/config.toml (ajout Kévin, 15/12/2026) — copie de référence, voir MODIFICATIONS.md
+# Écran de connexion texte (tuigreet) sur tty1, qui lance Hyprland après le mot de passe.
+
+[terminal]
+# même console qu'avant (tty1) ; les autres (Ctrl+Alt+F2…) restent des consoles de secours
+vt = 1
+
+[default_session]
+# --time : heure ; --remember : se souvient du dernier identifiant ; --asterisks : *** au
+# mot de passe ; --cmd : session lancée (le lanceur officiel de Hyprland, comme .zprofile)
+command = "tuigreet --time --remember --asterisks --greeting 'ZenBook — Arch Linux' --cmd start-hyprland"
+user = "greeter"

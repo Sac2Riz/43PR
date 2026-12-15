@@ -77,6 +77,12 @@ Sections ajoutées à la main : `~/dotfiles/aide/raccourcis.txt` ; descriptions 
 | Fn+F7 | rétroéclairage du clavier (cycle 0 → 1 → 2 → 3, géré par le noyau) |
 | Verr. Maj | majuscules **et** chiffres de la rangée du haut (comme Windows) |
 
+## Démarrage
+
+Écran de connexion tuigreet (greetd) : identifiant (mémorisé), mot de passe, puis Hyprland.
+En cas de problème : Ctrl+Alt+F2 ouvre une console de secours ;
+`sudo systemctl disable greetd` puis redémarrer = retour à la connexion console.
+
 ## Barre du haut (waybar)
 
 | Clic | Action |

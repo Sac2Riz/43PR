@@ -79,7 +79,8 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
   (pas de gestionnaire de connexion).
 - **Fichiers dépôt** : `home/.zprofile` ; `~/.zprofile` est un lien symbolique vers lui
   (`install.sh` ne gère que `.config/` et `.zshrc`, d'où le lien manuel).
-- **Statut** : actif.
+- **Statut** : remplacé par greetd (15/12/2026) ; gardé comme secours si greetd est
+  désactivé (connexion console sur tty1).
 
 ### Firefox
 - **Quoi** : installation de Firefox.
@@ -411,6 +412,31 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 - **Paquets** : `waybar` (+ 13 dépendances), `jq` (déjà présent, rendu suivi).
 - **Statut** : actif.
 
+### Démarrage : écran de connexion greetd + tuigreet (15/12/2026)
+- **Constat** : `~/.zprofile` fonctionnait (Hyprland avait pour parent direct `login`) ;
+  l'« invite de commande » au démarrage était la connexion console de tty1
+  (`zenbook login:`), après laquelle Hyprland démarrait seul.
+- **Choix** : greetd + tuigreet (écran de connexion texte), plutôt que connexion automatique
+  puis verrouillage Quickshell. Sécurité identique à avant : pas de session ouverte sans mot
+  de passe ; le trousseau est déverrouillé par le mot de passe de connexion.
+- **Quoi** : greetd sur tty1 (remplace getty@tty1, `Conflicts=` du service) lance
+  `tuigreet --time --remember --asterisks --greeting '…' --cmd start-hyprland` sous
+  l'utilisateur `greeter` ; après le mot de passe, `start-hyprland`. PAM de greetd complété
+  par `pam_gnome_keyring.so` (auth + session auto_start), comme `/etc/pam.d/login`.
+- **Vérifié après redémarrage** : chaîne greetd → start-hyprland → Hyprland ; waybar,
+  Quickshell (barre masquée), udiskie, hypridle lancés ; nm-applet absent ; trousseau
+  `login` déverrouillé, `gh auth status` : (keyring). Message sans effet dans le journal :
+  « gkr-pam: couldn't unlock the login keyring » pour l'utilisateur `greeter` (aucun
+  processus ne reste sous cet utilisateur).
+- **Secours** : Ctrl+Alt+F2 = console ; `sudo systemctl disable greetd` puis redémarrer pour
+  revenir à la connexion console (le `.zprofile` relance Hyprland).
+- **Fichiers dépôt** : `system/etc/greetd/config.toml`, `system/etc/pam.d/greetd`,
+  `packages.txt`, `aide/outils.txt`, `AIDE-MEMOIRE.md`.
+- **Hors dépôt** : `/etc/greetd/config.toml`, `/etc/pam.d/greetd` (copies dans `system/`),
+  service `greetd.service` activé.
+- **Paquets** : `greetd`, `greetd-tuigreet`.
+- **Statut** : actif.
+
 ---
 
 ## Réinstallation
@@ -488,6 +514,12 @@ python3 ~/.config/43pr/bin/theme.py apply
 # Firefox navigateur par défaut
 env -u BROWSER xdg-settings set default-web-browser firefox.desktop
 xdg-mime default firefox.desktop x-scheme-handler/http x-scheme-handler/https text/html application/xhtml+xml
+
+# Écran de connexion greetd + tuigreet (à activer sans --now : il prendrait tty1)
+sudo pacman -S --needed greetd greetd-tuigreet
+sudo install -m 644 ~/dotfiles/system/etc/greetd/config.toml /etc/greetd/config.toml
+sudo install -m 644 ~/dotfiles/system/etc/pam.d/greetd /etc/pam.d/greetd
+sudo systemctl enable greetd.service
 
 # GitHub (après une reconnexion pour que le trousseau soit ouvert ;
 # GitHub.com, HTTPS, Yes, navigateur) : le jeton va dans gnome-keyring
