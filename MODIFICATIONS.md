@@ -455,6 +455,17 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 - **Paquets** : aucun.
 - **Statut** : actif.
 
+### Orphelins de l'installation AUR retirés (15/12/2026)
+- **Constat** : après le tri des paquets, `pacman -Qdtq` listait encore `meson` (outil de
+  compilation installé le 14/12 pour construire mpvpaper) et `mpvpaper-debug` ;
+  `yay-bin-debug` (symboles de débogage de yay, installé explicitement) ne servait à rien.
+- **Quoi** : `pacman -Rns meson mpvpaper-debug yay-bin-debug`, qui a aussi retiré `ninja` et
+  `python-tqdm`. Plus aucun orphelin (`pacman -Qdtq` vide).
+- **Abandonnés (15/12/2026)** : `meson`, `mpvpaper-debug`, `yay-bin-debug`, `ninja`,
+  `python-tqdm` (aucun n'était dans packages.txt).
+- **Fichiers dépôt / hors dépôt** : aucun. **Paquets** : aucun ajouté.
+- **Statut** : fait.
+
 ---
 
 ## Réinstallation
