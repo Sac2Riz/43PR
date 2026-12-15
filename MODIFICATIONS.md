@@ -437,6 +437,24 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 - **Paquets** : `greetd`, `greetd-tuigreet`.
 - **Statut** : actif.
 
+### waybar : batterie stable, panneau de notifications sous la barre (15/12/2026)
+- **Batterie** : un clic basculait vers `format-alt` (`{icon}{capacity}%`, sans espace),
+  d'où l'impression que l'icône rapetissait. `format-alt` retiré (le clic ne change plus
+  rien) ; espace ajouté dans `format-full`.
+- **Panneau de notifications** : ouvert au bord droit en mode « vertical », il ignorait la
+  barre du haut et la recouvrait. Il est maintenant ouvert en mode « barre en haut »
+  (`qs ipc call sidepanel toggleAt <écran> top <largeur − 30> 31`, 31 px = hauteur de
+  waybar) : Quickshell le place 4 px sous la barre. Côté droit et hauteur réduite par les
+  réglages existants du panneau (Réglages → Side panel : PANEL SIDE = right, HEIGHT = 85 %),
+  écrits dans `~/.config/quickshell/state/sidepanel-state.json`. Code du panneau inchangé.
+- **Icône « réglage » avec 5 %** : c'est la luminosité de l'écran (module `backlight`,
+  icône soleil de Font Awesome), rien à changer.
+- **Fichiers dépôt** : `.config/waybar/config.jsonc`, `.config/waybar/notifications.sh`.
+- **Hors dépôt** : `~/.config/quickshell/state/sidepanel-state.json` (dossier state/ ignoré
+  par git ; modifiable par l'interface de réglages).
+- **Paquets** : aucun.
+- **Statut** : actif.
+
 ---
 
 ## Réinstallation
@@ -507,6 +525,9 @@ ln -sfn ~/dotfiles/bin/outils ~/.local/bin/outils
 
 # yazi pour ouvrir les dossiers
 xdg-mime default yazi.desktop inode/directory
+
+# Panneau de notifications à droite, 85 % de hauteur (réglages Quickshell, si absents)
+[ -e ~/.config/quickshell/state/sidepanel-state.json ] || echo '{"panelSide": "right", "panelHeight": 85}' > ~/.config/quickshell/state/sidepanel-state.json
 
 # Couleurs de waybar (génère ~/.config/waybar/colors.css depuis la palette actuelle)
 python3 ~/.config/43pr/bin/theme.py apply
