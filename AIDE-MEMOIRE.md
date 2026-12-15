@@ -40,12 +40,14 @@ Sections ajoutées à la main : `~/dotfiles/aide/raccourcis.txt` ; descriptions 
 |---|---|
 | Super+Q | fermer la fenêtre |
 | Super+F | plein écran |
-| Super+Espace | fenêtre flottante (centrée, 70 % de l'écran) |
+| Super+Espace | fenêtre flottante : bascule (centrée, 70 % de l'écran) |
+| Super+clic gauche maintenu + glisser | déplacer la fenêtre (souris) |
+| Super+clic droit maintenu + glisser | redimensionner la fenêtre (souris) |
+| **Super+Ctrl maintenus + glisser un doigt** | déplacer la fenêtre (pavé tactile) |
+| **Super+Alt maintenus + glisser un doigt** | redimensionner la fenêtre (pavé tactile) |
 | Super+H / J / K / L | focus à gauche / bas / haut / droite |
 | Super+Maj+H / J / K / L | déplacer la fenêtre |
 | Super+Ctrl+H / J / K / L | redimensionner |
-| Super+clic gauche (glisser) | déplacer à la souris |
-| Super+clic droit (glisser) | redimensionner à la souris |
 | Super+molette | loupe (zoom) |
 
 ### Espaces de travail (rangée du haut, sans Maj)

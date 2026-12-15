@@ -156,6 +156,9 @@ bind(mainMod .. " + " .. todo_key,          hl.dsp.exec_cmd("qs ipc call todo to
 
 bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+-- Pavé tactile (ajout Kévin) : touches maintenues au lieu du clic, puis glisser un doigt
+bind(mainMod .. " + Control_L", hl.dsp.window.drag(), { mouse = true })   -- aide: déplacer la fenêtre (maintenir, glisser un doigt sur le pavé)
+bind(mainMod .. " + Alt_L", hl.dsp.window.resize(), { mouse = true })     -- aide: redimensionner la fenêtre (maintenir, glisser un doigt sur le pavé)
 
 bind(mainMod .. " + " .. bar_key, hl.dsp.exec_cmd("qs ipc call bar toggle"))
 bind(mainMod .. " + " .. clipboard_key, hl.dsp.exec_cmd("qs ipc call launcher clipboard"))

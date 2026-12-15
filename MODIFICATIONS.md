@@ -344,6 +344,18 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
   (sans effet, recréées par update.sh) ; réglage OCR de Quickshell (sans effet).
 - **Statut** : actif.
 
+### Fenêtres flottantes : déplacer / redimensionner au pavé tactile (15/12/2026)
+- **Constat** : les raccourcis existaient et étaient actifs (Super+Espace bascule en
+  flottant, Super+clic gauche déplace, Super+clic droit redimensionne), mais au pavé
+  tactile il faut garder Super, enfoncer le pavé et glisser en même temps.
+- **Quoi** : deux raccourcis « souris » sur des touches du clavier (possibilité prévue par
+  Hyprland pour les pavés tactiles) : Super+Ctrl maintenus + glisser un doigt = déplacer,
+  Super+Alt maintenus + glisser un doigt = redimensionner.
+- **Fichiers dépôt** : `.config/hypr/keybinds.lua`, `bin/raccourcis` (noms des touches),
+  `AIDE-MEMOIRE.md`.
+- **Paquets / hors dépôt** : aucun.
+- **Statut** : actif, à confirmer par un test au pavé tactile.
+
 ---
 
 ## Réinstallation

@@ -28,6 +28,7 @@ NOMS = {
     "Escape": "Échap", "BackSpace": "Retour arrière", "Print": "Impr",
     "code:49": "²", "code:82": "− (pavé num.)", "code:86": "+ (pavé num.)",
     "mouse:272": "clic gauche (glisser)", "mouse:273": "clic droit (glisser)",
+    "Control_L": "Ctrl (maintenir + glisser)", "Alt_L": "Alt (maintenir + glisser)",
     "mouse_down": "molette ↓", "mouse_up": "molette ↑",
     "XF86AudioRaiseVolume": "Volume + (Fn+F3)", "XF86AudioLowerVolume": "Volume − (Fn+F2)",
     "XF86MonBrightnessUp": "Luminosité + (Fn+F5)", "XF86MonBrightnessDown": "Luminosité − (Fn+F4)",
