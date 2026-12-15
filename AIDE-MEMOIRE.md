@@ -19,7 +19,7 @@ Sections ajoutées à la main : `~/dotfiles/aide/raccourcis.txt` ; descriptions 
 |---|---|
 | Super+T | terminal (kitty) |
 | Super+D | lanceur d'applications |
-| Super+E | gestionnaire de fichiers graphique (Thunar) |
+| Super+E | gestionnaire de fichiers (yazi dans kitty) |
 | Super+B | navigateur (Firefox) |
 | Super+V | historique du presse-papiers |
 | Super+S | panneau latéral |
@@ -66,8 +66,6 @@ Sections ajoutées à la main : `~/dotfiles/aide/raccourcis.txt` ; descriptions 
 |---|---|
 | Suppr | capture de tout l'écran (`~/Pictures/Screenshots` + presse-papiers) |
 | Maj+Suppr | capture d'une zone |
-| Maj+F12 | OCR d'une zone (texte copié) |
-| Super+R | démarrer / arrêter l'enregistrement vidéo (`~/Videos/Recordings`) |
 
 ### Touches Fn
 | Touche | Action |

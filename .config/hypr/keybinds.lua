@@ -177,7 +177,8 @@ qs ipc call screenshot notify "$file"
 ']==]))
 bind(shot_area_key, hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/screenshot-area.sh"))
 
-bind(ocr_key, hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/ocr-area.sh"))
+-- Maj+F12 (OCR) désactivé (Kévin, 15/12/2026) : tesseract désinstallé
+-- bind(ocr_key, hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/ocr-area.sh"))
 
 -- Custom binds created in Settings > Keybinds (state/custom_binds.lua).
 -- Keys are stored as full chords (SUPER only if it was held), so mainMod is not prepended.
@@ -220,19 +221,20 @@ bind(mainMod .. " + " .. float_key, function()
     end
 end)
 
-bind(mainMod .. " + " .. record_key, hl.dsp.exec_cmd([==[bash -c '
-PIDFILE="${XDG_RUNTIME_DIR:-/tmp}/gsr.pid"
-if [ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE")" 2>/dev/null; then
-    kill -INT "$(cat "$PIDFILE")"
-    rm -f "$PIDFILE"
-else
-    DIR="$(xdg-user-dir VIDEOS 2>/dev/null || echo "$HOME/Videos")/Recordings"
-    mkdir -p "$DIR"
-    MON="$(hyprctl monitors | awk "/^Monitor/{n=\$2} /focused: yes/{print n}")"
-    gpu-screen-recorder -w "${MON:-screen}" -f 60 -a default_output -o "$DIR/$(date +%Y-%m-%d_%H-%M-%S).mp4" &
-    echo $! > "$PIDFILE"
-fi
-']==]))
+-- Super+R désactivé (Kévin, 15/12/2026) : gpu-screen-recorder désinstallé
+-- bind(mainMod .. " + " .. record_key, hl.dsp.exec_cmd([==[bash -c '
+-- PIDFILE="${XDG_RUNTIME_DIR:-/tmp}/gsr.pid"
+-- if [ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE")" 2>/dev/null; then
+--     kill -INT "$(cat "$PIDFILE")"
+--     rm -f "$PIDFILE"
+-- else
+--     DIR="$(xdg-user-dir VIDEOS 2>/dev/null || echo "$HOME/Videos")/Recordings"
+--     mkdir -p "$DIR"
+--     MON="$(hyprctl monitors | awk "/^Monitor/{n=\$2} /focused: yes/{print n}")"
+--     gpu-screen-recorder -w "${MON:-screen}" -f 60 -a default_output -o "$DIR/$(date +%Y-%m-%d_%H-%M-%S).mp4" &
+--     echo $! > "$PIDFILE"
+-- fi
+-- ']==]))
 
 local function zoomfunction(value)
     local zoomvalue = hl.get_config("cursor:zoom_factor")

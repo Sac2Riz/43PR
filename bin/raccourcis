@@ -74,7 +74,7 @@ DEVINE_CMD = [  # (motif dans la commande, description)
     (r"playerctl next", "piste suivante"),
     (r"playerctl previous", "piste précédente"),
 ]
-PROGRAMMES = {"kitty": "terminal (kitty)", "thunar": "gestionnaire de fichiers (Thunar)",
+PROGRAMMES = {"kitty": "terminal (kitty)", "yazi": "gestionnaire de fichiers (yazi)",
               "firefox": "Firefox"}
 DIRECTIONS = {"left": "à gauche", "right": "à droite", "up": "en haut", "down": "en bas"}
 
@@ -89,7 +89,10 @@ def deviner(kind, arg, opts):
         for motif, desc in DEVINE_CMD:
             if re.search(motif, arg):
                 return desc
-        prog = arg.split()[0] if arg.split() else ""
+        mots = arg.split()
+        if len(mots) >= 3 and mots[0] == "kitty" and mots[1] == "-e":   # appli terminal lancée dans kitty
+            mots = mots[2:]
+        prog = mots[0] if mots else ""
         return PROGRAMMES.get(os.path.basename(prog), f"lancer : {arg[:50]}")
     if kind == "window.close":
         return "fermer la fenêtre"

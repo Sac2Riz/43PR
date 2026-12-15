@@ -5,7 +5,7 @@
 # Les lignes qui commencent par # sont ignorées. Une ligne « ! texte » est un avertissement.
 # Chaque raccourci a été vérifié le 14/12/2026 (source indiquée en commentaire).
 
-# Source : tests sur la machine (wev + relevés, voir MODIFICATIONS.md).
+# Source : tests sur la machine (relevés avec wev, voir MODIFICATIONS.md).
 [Touches spéciales du ZenBook | ZenBook]
 Fn+F2 / Fn+F3            | volume − / +
 Fn+F4 / Fn+F5            | luminosité de l'écran − / +

@@ -54,24 +54,6 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    name = "float-pavucontrol",
-    match = { class = "^(pavucontrol)$" },
-    float = true,
-})
-
-hl.window_rule({
-    name = "float-nm-connection-editor",
-    match = { class = "^(nm-connection-editor)$" },
-    float = true,
-})
-
-hl.window_rule({
-    name = "float-blueman-manager",
-    match = { class = "^(blueman-manager)$" },
-    float = true,
-})
-
-hl.window_rule({
     name = "float-open-file",
     match = { title = "^(Open File)$" },
     float = true,

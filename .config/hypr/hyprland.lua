@@ -5,7 +5,7 @@
 
 mainMod    = "SUPER"
 terminal   = "kitty"
-fileManager = "thunar"
+fileManager = "kitty -e yazi"   -- ajout Kévin : yazi remplace Thunar (désinstallé)
 browser    = "firefox"
 
 -- Overrides written by Quickshell (Settings > Configs): mainMod, browser.
@@ -25,12 +25,13 @@ end
 hl.on("hyprland.start", function()
     -- hl.exec_cmd("dunst") replaced with quickshell
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
-    hl.exec_cmd("nm-applet")
+    -- nm-applet retiré (Kévin) : Wi-Fi via waybar → wlctl
     hl.exec_cmd("wl-paste --type text --watch cliphist store")
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
     hl.exec_cmd("awww-daemon")
     hl.exec_cmd("~/.config/hypr/scripts/wallpaper-restore.sh")
-    hl.exec_cmd("~/.config/hypr/scripts/live-wallpaper-pause.sh")
+    -- live-wallpaper-pause.sh retiré (Kévin) : mpvpaper désinstallé
+    hl.exec_cmd("udiskie")   -- ajout Kévin : montage automatique des clés USB
     hl.exec_cmd("QS_ICON_THEME=Papirus qs")
 end)
 

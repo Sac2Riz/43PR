@@ -59,7 +59,7 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 - **Quoi** : `install.sh` a affiché un avertissement sur le dépôt Flathub, ignoré.
 - **Constat au 14/12/2026** : le dépôt `flathub` est pourtant bien configuré (niveau
   système, `flatpak remotes`), aucune application Flatpak installée. Rien à refaire.
-- **Statut** : sans objet.
+- **Statut** : sans objet ; flatpak abandonné (15/12/2026), voir « Tri des paquets ».
 
 ### Clavier français dans Hyprland
 - **Quoi** : `kb_layout = "fr"` dans le bloc `input` de `hyprland.lua`.
@@ -130,7 +130,7 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
   restaure au démarrage le niveau de l'extinction précédente ; il suffit d'appuyer
   sur Fn+F7.
 - **Fichiers dépôt / paquets / hors dépôt** : aucun (`wev` installé pour le diagnostic,
-  non ajouté à packages.txt).
+  non ajouté à packages.txt ; désinstallé le 15/12/2026).
 - **Statut** : sans objet (fonctionne d'origine).
 
 ### hypridle : verrouillage, extinction de l'écran, mise en veille (14/12/2026)
@@ -306,6 +306,44 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 - **Paquets** : `lua` (déjà présent comme dépendance, rendu explicite), `fzf` (déjà suivi).
 - **Statut** : actif.
 
+### Tri des paquets : 16 paquets désinstallés (15/12/2026)
+- **Quoi** : désinstallation (`pacman -Rns`, 70 paquets avec les dépendances, ~226 Mio)
+  des applications graphiques remplacées par des équivalents terminal ; snapshot snapper
+  « Avant tri des paquets » pris juste avant.
+- **Abandonnés (15/12/2026)** :
+  - `mpvpaper` abandonné (15/12/2026) : fonds d'écran vidéo. Le sélecteur de fonds
+    (non modifié) sait encore en lancer : choisir une vidéo n'aura plus d'effet.
+    `live-wallpaper-pause.sh` n'est plus lancé au démarrage (le script reste).
+  - `gpu-screen-recorder` abandonné (15/12/2026) : Super+R (enregistrement vidéo)
+    désactivé, gardé en commentaire dans keybinds.lua.
+  - `tesseract`, `tesseract-data-eng` abandonnés (15/12/2026) : Maj+F12 (OCR) désactivé,
+    gardé en commentaire.
+  - `network-manager-applet` abandonné (15/12/2026) : `nm-applet` retiré du démarrage ;
+    Wi-Fi par wlctl.
+  - `blueman` abandonné (15/12/2026) : Bluetooth par bluetui.
+  - `pavucontrol` abandonné (15/12/2026) : son par wiremix.
+  - `thunar`, `thunar-volman`, `thunar-archive-plugin`, `tumbler` abandonnés (15/12/2026) :
+    Super+E ouvre yazi dans kitty (`fileManager = "kitty -e yazi"`) ; yazi devient
+    l'application par défaut des dossiers ; `udiskie` remplace thunar-volman.
+  - `xed` abandonné (15/12/2026) : éditeur de texte par VS Code ou dans le terminal.
+  - `nwg-look` abandonné (15/12/2026) : thème GTK déjà géré par le script de thème 43PR.
+  - `nvtop` abandonné (15/12/2026) : pas de carte graphique dédiée (btop suffit).
+  - `flatpak` abandonné (15/12/2026) : aucune application Flatpak ; les pages Mises à jour
+    et Stockage de Quickshell vérifient sa présence et l'ignorent.
+  - `wev` abandonné (15/12/2026) : installé seulement pour un diagnostic.
+  - `hyprlock` : déjà absent (retiré par le dépôt amont), rien à faire.
+- **Fichiers dépôt** : `.config/hypr/hyprland.lua` (fileManager, démarrage : nm-applet et
+  live-wallpaper-pause retirés, udiskie ajouté), `.config/hypr/keybinds.lua` (Super+R et
+  Maj+F12 en commentaire), `.config/hypr/rules.lua` (règles pavucontrol, blueman,
+  nm-connection-editor retirées), `bin/raccourcis` (yazi lancé par `kitty -e` reconnu),
+  `packages.txt`, `aide/outils.txt`, `AIDE-MEMOIRE.md`.
+- **Hors dépôt** : `~/.config/mimeapps.list` : `inode/directory=yazi.desktop`
+  (`xdg-mime default yazi.desktop inode/directory`).
+- **Paquets** : `udiskie` (montage automatique des clés USB, lancé par Hyprland, sans icône).
+- **Laissés en place** : configs `.config/xed` et `.config/nwg-look` du dépôt amont
+  (sans effet, recréées par update.sh) ; réglage OCR de Quickshell (sans effet).
+- **Statut** : actif.
+
 ---
 
 ## Réinstallation
@@ -373,6 +411,9 @@ done
 mkdir -p ~/.local/bin
 ln -sfn ~/dotfiles/bin/raccourcis ~/.local/bin/raccourcis
 ln -sfn ~/dotfiles/bin/outils ~/.local/bin/outils
+
+# yazi pour ouvrir les dossiers
+xdg-mime default yazi.desktop inode/directory
 
 # Firefox navigateur par défaut
 env -u BROWSER xdg-settings set default-web-browser firefox.desktop

@@ -31,25 +31,19 @@ xdg-utils
 # --------------------------------------------------
 
 awww
-mpvpaper
 grim
 slurp
 socat
-gpu-screen-recorder
 imagemagick
 matugen
-tesseract
-tesseract-data-eng
 
 # --------------------------------------------------
 # Networking / Bluetooth
 # --------------------------------------------------
 
 networkmanager
-network-manager-applet
 bluez
 bluez-utils
-blueman                  # blueman-manager
 
 # --------------------------------------------------
 # Audio
@@ -59,7 +53,6 @@ pipewire
 pipewire-audio
 pipewire-pulse
 wireplumber
-pavucontrol
 playerctl
 
 # --------------------------------------------------
@@ -85,12 +78,7 @@ eza
 # File Manager / File Utilities
 # --------------------------------------------------
 
-thunar
-thunar-volman
-thunar-archive-plugin
 gvfs
-tumbler
-xed
 ncdu
 zenity
 
@@ -107,7 +95,6 @@ adw-gtk-theme
 papirus-icon-theme
 gnome-themes-extra
 papirus-folders
-nwg-look
 
 # --------------------------------------------------
 # Media / Video Tools
@@ -122,7 +109,6 @@ ffmpegthumbnailer
 # --------------------------------------------------
 
 btop
-nvtop
 dmidecode
 brightnessctl
 gammastep
@@ -179,7 +165,6 @@ ttf-tabler-icons
 python
 python-gobject
 jq
-flatpak
 curl
 unzip
 
@@ -214,3 +199,4 @@ github-cli
 gnome-keyring            # trousseau chiffré (jeton gh)
 libsecret
 lua                      # commande « raccourcis » (lit la config Hyprland)
+udiskie                  # montage automatique des clés USB (remplace thunar-volman)
