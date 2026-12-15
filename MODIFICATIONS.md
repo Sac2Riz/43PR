@@ -356,6 +356,20 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 - **Paquets / hors dépôt** : aucun.
 - **Statut** : actif, à confirmer par un test au pavé tactile.
 
+### Écran de verrouillage : fond d'écran flouté au lieu des fenêtres (15/12/2026)
+- **Constat** : Lock.qml affiche déjà par défaut le fond d'écran flouté (réglages par
+  défaut : « Use wallpaper », flou 85 %), mais il lit le fond actuel dans
+  `~/.cache/43pr/last-wallpaper`, écrit seulement par le sélecteur de fonds. Le fond ayant
+  été posé par l'installateur (script de thème, `~/.local/state/43pr/state.json`), ce
+  fichier n'existait pas : repli sur une capture d'écran, donc fenêtres visibles.
+- **Quoi** : `wallpaper-restore.sh` (lancé à chaque démarrage de Hyprland) écrit ce fichier
+  à partir de `state.json`. Lock.qml, le sélecteur et leurs réglages ne sont pas modifiés.
+  Vérifié avec l'aperçu (`qs ipc call lock preview`) : fond flouté, aucune fenêtre.
+- **Fichiers dépôt** : `.config/hypr/scripts/wallpaper-restore.sh`.
+- **Hors dépôt** : `~/.cache/43pr/last-wallpaper` (recréé automatiquement).
+- **Paquets** : aucun.
+- **Statut** : actif.
+
 ---
 
 ## Réinstallation
